@@ -150,7 +150,8 @@ function toggleWide() { const w = $('app').classList.toggle('wide'); $('wide-btn
 
 /* ---------- الاتصال بالسيرفر ---------- */
 async function api(action, data = {}) {
-  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: S && S.token, ...data }) });
+  let r; try { r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: S && S.token, ...data }) }); }
+  catch (e) { throw new Error('تعذر الوصول للسيرفر. الرابط المستخدم ينتهي بـ: ' + API.slice(-16)); }
   let d; try { d = await r.json(); } catch (e) { throw new Error('رد غير صالح من السيرفر: تأكد أن رابط API صحيح وينتهي بـ /exec وأنك نشرت نسخة جديدة'); }
   if (!d.ok) { if (d.error === 'SESSION') { sessionStorage.removeItem('gj'); alert('انتهت الجلسة، سجّل الدخول من جديد'); location.reload(); } throw new Error(d.error); }
   return d;
