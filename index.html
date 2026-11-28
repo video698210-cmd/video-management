@@ -3,36 +3,67 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إدارة ومراجعة الفيديوهات</title>
+<script>
+(function () { var t = null; try { t = localStorage.getItem('gj_theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') t = 'dark'; document.documentElement.setAttribute('data-theme', t); })();
+</script>
 <style>
+:root{--bg:#0a0a0b;--panel:#131315;--card:#1b1b1f;--input:#0a0a0b;--border:#2b2b31;--text:#f3f4f6;--muted:#9ca3af;--accent:#38bdf8;--btn:#0284c7;--btnh:#0369a1;--danger:#dc2626;--dangerh:#b91c1c;--ok:#15803d;--sel:#0c2a3d;--warn:#f59e0b;--shadow:#0009}
+[data-theme="light"]{--bg:#f3f4f6;--panel:#ffffff;--card:#f6f8fb;--input:#ffffff;--border:#d9dee5;--text:#111827;--muted:#64748b;--accent:#0369a1;--btn:#0284c7;--btnh:#0369a1;--sel:#e0f2fe;--warn:#d97706;--shadow:#0003}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:#0f172a;color:#f8fafc;min-height:100vh}
-#login-screen{position:fixed;inset:0;background:#0f172a;display:flex;justify-content:center;align-items:center;z-index:1000}
-.card{background:#1e293b;padding:32px;border-radius:12px;border:1px solid #334155;width:420px;max-width:94vw;text-align:center}
-h2,h3{color:#38bdf8;margin-bottom:18px}
-.fg{margin-bottom:14px;text-align:right}.fg label,.lbl{display:block;font-size:13px;color:#94a3b8;margin-bottom:6px}
-.fc{width:100%;padding:11px;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:6px;font-size:14px}
-.btn{width:100%;background:#0284c7;color:#fff;border:0;padding:11px;font-weight:bold;border-radius:6px;cursor:pointer;margin-bottom:8px}
-.btn:hover{background:#0369a1}.btn:disabled{opacity:.6}.danger{background:#dc2626}.danger:hover{background:#b91c1c}.ok{background:#15803d}
-.credit{text-align:center;font-size:12px;color:#64748b;border-top:1px solid #334155;padding-top:10px;margin-top:16px}.credit span{color:#38bdf8;font-weight:600}
-#app{display:none;min-height:100vh}
-.side{width:400px;max-width:45vw;background:#1e293b;border-left:1px solid #334155;padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;height:100vh;position:fixed;right:0;top:0}
-.main{margin-right:400px;padding:24px;min-height:100vh;display:flex;justify-content:center;align-items:center}
-.player{width:100%;max-width:1000px;height:78vh;background:#000;border:1px solid #334155;border-radius:12px;overflow:hidden;display:flex;justify-content:center;align-items:center}
-.player iframe{width:100%;height:100%;border:0}.ph{color:#64748b;text-align:center}
-.box{background:#0f172a;border:1px solid #334155;border-radius:6px;padding:10px;font-size:14px;font-weight:bold;margin-bottom:14px}
-.sec{border-top:1px solid #334155;padding-top:14px;margin-top:14px}
-.item{background:#0f172a;border:1px solid #334155;padding:10px;border-radius:6px;margin-bottom:8px;cursor:pointer;font-size:13px}
-.item:hover,.item.active{border-color:#38bdf8;background:#0c4a6e}.small{font-size:11px;color:#94a3b8;margin-top:4px}
-.st-approved{color:#4ade80}.st-rejected{color:#f87171}.st-pending{color:#fbbf24}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{border-bottom:1px solid #334155;padding:7px 5px;text-align:right}th{color:#94a3b8;font-weight:600}
-.kpis{display:flex;gap:8px;margin:10px 0}.kpis>div{flex:1;background:#0f172a;border:1px solid #334155;border-radius:6px;padding:10px;text-align:center}.kpis b{display:block;font-size:20px;color:#38bdf8}.kpis span{font-size:11px;color:#94a3b8}
-.bar{height:8px;background:#334155;border-radius:4px;overflow:hidden;margin-top:8px}.bar>div{height:100%;background:#38bdf8}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+#login-screen{position:fixed;inset:0;background:var(--bg);display:flex;justify-content:center;align-items:center;z-index:1000}
+.card{background:var(--panel);padding:32px;border-radius:12px;border:1px solid var(--border);width:420px;max-width:94vw;text-align:center;box-shadow:0 10px 30px var(--shadow)}
+h2,h3{color:var(--accent);margin-bottom:18px}
+.fg{margin-bottom:14px;text-align:right}.fg label,.lbl{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.acc{color:var(--accent)!important}
+.fc{width:100%;padding:11px;background:var(--input);border:1px solid var(--border);color:var(--text);border-radius:6px;font-size:14px}
+select.fc{appearance:auto}
+.btn{display:block;width:100%;background:var(--btn);color:#fff;border:0;padding:11px;font-weight:bold;border-radius:6px;cursor:pointer;margin-bottom:8px;font-size:14px;text-align:center;text-decoration:none}
+.btn:hover{background:var(--btnh)}.btn:disabled{opacity:.6;cursor:default}.danger{background:var(--danger)}.danger:hover{background:var(--dangerh)}.ok{background:var(--ok)}
+.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}.ghost:hover{background:var(--card)}
+.tbtn,.sbtn{width:auto;display:inline-block;padding:7px 12px;font-size:12px;margin:0}
+.credit{text-align:center;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px;margin-top:16px}.credit span{color:var(--accent);font-weight:600}
+#app{display:none}#app.on{display:block}
+.side{width:380px;background:var(--panel);border-left:1px solid var(--border);padding:18px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;height:100vh;position:fixed;right:0;top:0}
+.main{margin-right:380px;padding:14px 16px;height:100vh;display:flex;flex-direction:column}
+.wide .side{display:none}.wide .main{margin-right:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px}
+.topbar .t{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .a{display:flex;gap:8px;flex:none}
+.player{flex:1;min-height:300px;background:#000;border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.player iframe{width:100%;height:100%;border:0}.ph{color:#9ca3af;text-align:center;padding:20px}
+.box{background:var(--input);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:14px;font-weight:bold;margin-bottom:14px;word-break:break-word}
+.sec{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+.item{background:var(--card);border:1px solid var(--border);padding:10px;border-radius:6px;margin-bottom:8px;cursor:pointer;font-size:13px}
+.item:hover,.item.active{border-color:var(--accent);background:var(--sel)}.small{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
+.bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin-top:8px}.bar>div{height:100%;background:var(--accent)}
 .row{display:flex;gap:8px}.row>*{flex:1}
-.modal{display:none;position:fixed;inset:0;background:#000b;justify-content:center;align-items:center;z-index:2000}
-.mc{background:#1e293b;padding:24px;border-radius:10px;width:520px;max-width:94vw;max-height:90vh;overflow-y:auto;border:1px solid #334155}
-.urow{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#0f172a;border:1px solid #334155;padding:8px;border-radius:6px;margin-bottom:6px;font-size:13px}
-.urow button{width:auto;padding:5px 9px;font-size:12px;margin:0}
-@media(max-width:800px){.side{position:static;width:100%;max-width:none;height:auto;order:2}.main{margin-right:0;padding:10px;min-height:50vh}.player{height:50vh}#app{display:none;flex-direction:column}}
+.modal{display:none;position:fixed;inset:0;background:#000b;justify-content:center;align-items:center;z-index:2000;padding:10px}
+.mc{background:var(--panel);padding:24px;border-radius:10px;width:560px;max-width:96vw;max-height:92vh;overflow-y:auto;border:1px solid var(--border);color:var(--text)}
+.mc.xl{width:980px}
+.urow{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);padding:8px;border-radius:6px;margin-bottom:6px;font-size:13px;flex-wrap:wrap}
+.urow .bt{display:flex;gap:6px}.urow button{width:auto;padding:5px 9px;font-size:12px;margin:0}
+/* dashboard */
+.dcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px}
+.dt{font-size:12px;color:var(--muted);margin-bottom:6px}.big{font-size:22px;font-weight:700;margin-bottom:8px}
+.sbar{position:relative;height:14px;background:var(--border);border-radius:7px;overflow:hidden}
+.sfill{height:100%;background:var(--accent);border-radius:7px}.sfill.hot{background:var(--warn)}
+.smark{position:absolute;top:0;bottom:0;width:2px;background:var(--danger)}
+.dgrid{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:24px;color:var(--accent)}.kpi span{font-size:12px;color:var(--muted)}
+.chart{width:100%;height:auto;direction:ltr}.chart .b{fill:var(--accent)}.chart .n{fill:var(--text);font-size:11px;text-anchor:middle}.chart .d{fill:var(--muted);font-size:10px;text-anchor:middle}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:right}th{color:var(--muted);font-weight:600;font-size:12px}
+.share{height:6px;background:var(--border);border-radius:3px;min-width:60px;overflow:hidden}.share>div{height:100%;background:var(--accent)}
+.rec{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}.rec:last-child{border:0}.rec .m{color:var(--muted);font-size:12px;white-space:nowrap}
+@media(max-width:800px){
+  .dgrid{grid-template-columns:repeat(2,1fr)}
+  #app.on{display:flex;flex-direction:column}
+  .side{position:static;width:auto;height:auto;order:2;border-left:0}
+  .main{margin-right:0;height:auto;order:1;padding:10px}
+  .player{height:56vh;flex:none}
+  .wide .side{display:flex}
+}
 </style></head>
 <body>
 <div id="login-screen"><div class="card">
@@ -40,6 +71,7 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
 <div class="fg"><label>اسم المستخدم</label><input id="username" class="fc" autocomplete="username"></div>
 <div class="fg"><label>كلمة المرور</label><input id="password" type="password" class="fc" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div>
 <button class="btn" id="login-btn" onclick="login()">دخول النظام</button>
+<button class="btn ghost tbtn" onclick="toggleTheme()">☀️ Light</button>
 <div class="credit">Designed By <span>Mohamed Gomaa</span></div>
 </div></div>
 
@@ -48,29 +80,44 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
 <h3 id="panel-title"></h3>
 <div class="lbl">المستخدم</div><div class="box" id="who"></div>
 
-<div id="search-sec" style="display:none"><div class="lbl" style="color:#38bdf8">بحث برقم الطلب (كل الشركات)</div>
+<div id="search-sec" style="display:none"><div class="lbl acc" id="search-lbl">بحث برقم الطلب</div>
 <input id="search-input" class="fc" placeholder="اكتب رقم الطلب..." oninput="debounceSearch()" style="margin-bottom:10px">
-<div id="results" style="max-height:220px;overflow:auto"></div></div>
+<div id="results" style="max-height:240px;overflow:auto"></div></div>
 
-<div id="upload-sec" class="sec" style="display:none"><div class="lbl" style="color:#38bdf8">رفع فيديو إثبات</div>
-<input id="req-number" class="fc" placeholder="رقم الطلب" style="margin-bottom:8px">
-<input type="file" id="file-upload" accept="video/*" class="fc" style="margin-bottom:8px">
-<button class="btn" id="upload-btn" onclick="uploadVideo()">رفع الفيديو</button>
-<div class="small" id="upload-status">الحد الأقصى 500 ميجا للفيديو</div></div>
+<div id="upload-sec" class="sec" style="display:none"><div class="lbl acc">رفع ملفات الطلب</div>
+<input id="req-number" class="fc" placeholder="رقم الطلب" style="margin-bottom:10px">
+<div class="lbl">🎬 فيديو (اختياري)</div>
+<input type="file" id="file-video" accept="video/*" class="fc" style="margin-bottom:10px">
+<div class="lbl">🎙 ريكورد (اختياري)</div>
+<input type="file" id="file-record" accept="audio/*,.amr,.m4a,.mp3,.wav,.aac,.ogg,.opus,.3gp,.wma,.flac" class="fc" style="margin-bottom:10px">
+<button class="btn" id="upload-btn" onclick="uploadAll()">رفع</button>
+<div class="small" id="upload-status">ارفع فيديو أو ريكورد أو الاتنين لنفس الطلب. الحد الأقصى 500 ميجا للملف.</div></div>
 
-<div id="manage-sec" class="sec" style="display:none"><div class="lbl" style="color:#38bdf8">الإدارة</div><div id="manage-btns"></div></div>
+<div id="file-sec" class="sec" style="display:none"><div class="lbl acc">التحكم في الملف المحدد</div>
+<div class="box" id="file-info">لم تختر ملفًا بعد</div>
+<div class="row"><a class="btn" id="dl" target="_blank" rel="noopener" style="display:none">⬇ تنزيل</a><button class="btn danger" id="del-btn" onclick="deleteFile()" style="display:none">🗑 حذف</button></div>
+<div class="lbl" style="margin-top:6px">مسار الأرشفة داخل Drive</div>
+<input id="arch-path" class="fc" placeholder="مثال: الأرشيف/2026" style="margin-bottom:8px">
+<button class="btn ghost" onclick="archiveReq()">📁 أرشفة هذا الطلب في المسار</button>
+<div class="small">الأرشفة تنقل ملفات الطلب (فيديو وريكورد) إلى المسار داخل مجلد باسم رقم الطلب، وتحميها من الحذف التلقائي. المساحة لا تتحرر بالأرشفة.</div></div>
 
-<div id="storage-sec" class="sec" style="display:none"><div class="lbl" style="color:#38bdf8">مساحة التخزين (Google Drive)</div>
+<div id="manage-sec" class="sec" style="display:none"><div class="lbl acc">الإدارة</div><div id="manage-btns"></div></div>
+
+<div id="storage-sec" class="sec" style="display:none"><div class="lbl acc">مساحة التخزين (Google Drive)</div>
 <div class="box" id="storage-text">...</div><div class="bar"><div id="storage-bar" style="width:0"></div></div><div class="small" id="storage-detail"></div></div>
 </div>
-<div><button class="btn danger" onclick="logout()">تسجيل الخروج</button><div class="credit">Designed By <span>Mohamed Gomaa</span></div></div>
+<div><div class="row"><button class="btn danger" onclick="logout()">تسجيل الخروج</button><button class="btn ghost tbtn" onclick="toggleTheme()" style="flex:none">☀️ Light</button></div><div class="credit">Designed By <span>Mohamed Gomaa</span></div></div>
 </aside>
-<main class="main"><div class="player"><div class="ph" id="ph">اختر فيديو من القائمة لبدء المشاهدة</div><iframe id="frame" allow="autoplay;fullscreen" allowfullscreen style="display:none"></iframe></div></main>
+<main class="main">
+<div class="topbar"><div class="t" id="now-title">اختر ملفًا من القائمة</div><div class="a"><button class="btn ghost tbtn" onclick="toggleTheme()">☀️ Light</button><button class="btn ghost sbtn" id="wide-btn" onclick="toggleWide()">⛶ تكبير</button></div></div>
+<div class="player"><div class="ph" id="ph">اختر فيديو من القائمة لبدء المشاهدة</div><iframe id="frame" allow="autoplay;fullscreen" allowfullscreen style="display:none"></iframe></div>
+</main>
 </div>
 
 <div class="modal" id="modal"><div class="mc">
 <h3 id="m-title"></h3>
 <div id="m-form">
+<div class="fg" id="m-company-g" style="display:none"><label>الشركة</label><select id="m-company" class="fc"></select></div>
 <div class="fg"><label id="m-name-l">الاسم</label><input id="m-name" class="fc"></div>
 <div class="fg"><label>اسم المستخدم (إنجليزي)</label><input id="m-user" class="fc"></div>
 <div class="fg"><label>كلمة المرور (6 أحرف على الأقل)</label><input id="m-pass" type="text" class="fc"></div>
@@ -81,22 +128,27 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}th,td{b
 <button class="btn danger" onclick="closeModal()">إغلاق</button>
 </div></div>
 
-<div class="modal" id="dash"><div class="mc" style="width:720px">
+<div class="modal" id="dash"><div class="mc xl">
 <h3>📊 لوحة المتابعة</h3>
-<div class="box" id="d-storage">...</div><div class="bar"><div id="d-bar" style="width:0"></div></div><div class="small" id="d-detail"></div>
-<div class="kpis"><div><b id="k-sent">0</b><span>فيديوهات مرفوعة</span></div><div><b id="k-stored">0</b><span>شركات لها فيديوهات</span></div><div><b id="k-mb">0</b><span>ميجا مستخدمة</span></div></div>
-<div style="overflow-x:auto"><table><thead><tr><th>الشركة</th><th>عدد الفيديوهات</th><th>الحجم (ميجا)</th></tr></thead><tbody id="d-rows"></tbody></table></div>
+<div id="d-body">...</div>
 <button class="btn danger" style="margin-top:12px" onclick="$('dash').style.display='none'">إغلاق</button>
 </div></div>
 
 <script>
-/* ضع هنا رابط Web App الناتج من Apps Script (ينتهي بـ /exec) */
-const API = "https://script.google.com/macros/s/AKfycbzFjL2Yyo7oyiVAxoz8jCq9G2wZtcbkXRlzeAPm1m54kxz-rsHpUFYwx_3tvknxu7U/exec";
-const MAX = 500 * 1024 * 1024;
+/* رابط Web App الناتج من Apps Script (ينتهي بـ /exec) */
+const API = "https://script.google.com/macros/s/AKfycbwAV9n2uW-D9Teo_vE0mGA4vGo4wvqEId1BTkmafOwVX_bC6ssnKO8X71NWTZJKOfw/exec";
+const MAX = 500 * 1024 * 1024, CHUNK = 1572864; /* 6 x 256KB */
 const $ = id => document.getElementById(id);
+const h = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 let S = null, selected = null, modalRole = null, timer = null;
 try { S = JSON.parse(sessionStorage.getItem('gj') || 'null'); } catch (e) {}
 
+/* ---------- الوضع الليلي / النهاري ---------- */
+function applyTheme(t) { document.documentElement.setAttribute('data-theme', t); document.querySelectorAll('.tbtn').forEach(b => b.textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark'); }
+function toggleTheme() { const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; applyTheme(t); try { localStorage.setItem('gj_theme', t); } catch (e) {} }
+function toggleWide() { const w = $('app').classList.toggle('wide'); $('wide-btn').textContent = w ? '⇱ تصغير' : '⛶ تكبير'; }
+
+/* ---------- الاتصال بالسيرفر ---------- */
 async function api(action, data = {}) {
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: S && S.token, ...data }) });
   let d; try { d = await r.json(); } catch (e) { throw new Error('رد غير صالح من السيرفر: تأكد أن رابط API صحيح وينتهي بـ /exec وأنك نشرت نسخة جديدة'); }
@@ -113,15 +165,17 @@ function logout() { sessionStorage.removeItem('gj'); location.reload(); }
 const TITLES = { admin: 'لوحة تحكم الأدمن', reviewer: 'بوابة مراجعة الفيديوهات', company_admin: 'إدارة الشركة', employee: 'رفع الإثباتات' };
 function start() {
   const u = S.user, r = u.role;
-  $('login-screen').style.display = 'none'; $('app').style.display = 'flex';
+  $('login-screen').style.display = 'none'; $('app').classList.add('on');
   $('panel-title').textContent = TITLES[r];
   $('who').textContent = u.name + (u.company && r !== 'company_admin' ? ' — ' + u.company : '');
   $('search-sec').style.display = 'block';
   $('upload-sec').style.display = r === 'employee' ? 'block' : 'none';
+  $('file-sec').style.display = r === 'admin' ? 'block' : 'none';
   $('storage-sec').style.display = r === 'admin' ? 'block' : 'none';
+  if (r === 'reviewer') { $('search-lbl').textContent = 'ابحث برقم الطلب (يظهر الطلب المطابق فقط)'; $('search-input').placeholder = 'اكتب رقم الطلب كاملًا...'; }
   const m = $('manage-btns'); m.innerHTML = '';
-  const add = (t, f) => { const x = document.createElement('button'); x.className = 'btn'; x.textContent = t; x.onclick = f; m.appendChild(x); };
-  if (r === 'admin') { add('⚙️ إدارة حسابات الشركات', () => openModal('company_admin')); add('👤 حساب المراجعين', () => openModal('reviewer')); add('📊 لوحة المتابعة', openDash); }
+  const add = (t, f) => { const x = h('button', 'btn', t); x.onclick = f; m.appendChild(x); };
+  if (r === 'admin') { add('📊 لوحة المتابعة', openDash); add('⚙️ حسابات الشركات', () => openModal('company_admin')); add('👥 حسابات الموظفين (كل الشركات)', () => openModal('employee')); add('👤 حساب المراجعين', () => openModal('reviewer')); }
   if (r === 'company_admin') add('+ إدارة حسابات الموظفين', () => openModal('employee'));
   $('manage-sec').style.display = m.children.length ? 'block' : 'none';
   if (r === 'admin') loadStorage();
@@ -129,53 +183,117 @@ function start() {
 }
 function debounceSearch() { clearTimeout(timer); timer = setTimeout(search, 350); }
 
+/* ---------- البحث والعرض ---------- */
+const KIND = { video: '🎬', record: '🎙' };
 async function search() {
-  const box = $('results'); box.textContent = 'جارٍ البحث...';
+  const box = $('results'), q = $('search-input').value.trim();
+  if (S.user.role === 'reviewer' && !q) { box.textContent = 'اكتب رقم الطلب للبحث.'; return; }
+  box.textContent = 'جارٍ البحث...';
   try {
-    const d = await api('search', { q: $('search-input').value.trim() });
+    const d = await api('search', { q });
     box.innerHTML = '';
-    if (!d.videos.length) { box.textContent = 'لا توجد فيديوهات'; return; }
+    if (!d.videos.length) { box.textContent = 'لا توجد ملفات'; return; }
     d.videos.forEach(v => {
-      const el = document.createElement('div'); el.className = 'item' + (selected && selected.id === v.id ? ' active' : '');
-      const t = document.createElement('div'); t.textContent = 'طلب ' + v.req + ' — ' + v.company;
-      const s = document.createElement('div'); s.className = 'small';
-      s.append((v.status === 'deleted' ? (v.note || 'محذوف') + ' — ' : '') + v.employee + ' — ' + v.uploadedAt);
-      el.append(t, s); el.onclick = () => pick(v, el); box.appendChild(el);
+      const el = h('div', 'item' + (selected && selected.id === v.id ? ' active' : ''));
+      el.append(h('div', '', (KIND[v.kind] || '🎬') + ' طلب ' + v.req + ' — ' + v.company));
+      el.append(h('div', 'small', (v.status === 'deleted' ? (v.note || 'محذوف') + ' — ' : '') + v.employee + ' — ' + v.uploadedAt + (v.archive ? ' — 📁 مؤرشف' : '')));
+      el.onclick = () => pick(v, el); box.appendChild(el);
     });
   } catch (e) { box.textContent = 'خطأ: ' + e.message; }
 }
 function pick(v, el) {
   selected = v;
   document.querySelectorAll('.item').forEach(x => x.classList.remove('active')); el.classList.add('active');
+  const label = (KIND[v.kind] || '🎬') + ' طلب ' + v.req + ' — ' + v.company;
+  $('now-title').textContent = label;
   if (v.fileId) { $('frame').src = 'https://drive.google.com/file/d/' + encodeURIComponent(v.fileId) + '/preview'; $('frame').style.display = 'block'; $('ph').style.display = 'none'; }
-  else { $('frame').style.display = 'none'; $('ph').style.display = 'block'; $('ph').textContent = 'هذا الفيديو محذوف: ' + (v.note || ''); }
+  else { $('frame').style.display = 'none'; $('ph').style.display = 'block'; $('ph').textContent = 'هذا الملف محذوف: ' + (v.note || ''); }
+  if (S.user.role === 'admin') {
+    $('file-info').textContent = label + (v.archive ? ' (مؤرشف: ' + v.archive + ')' : '');
+    const dl = $('dl'); dl.style.display = v.fileId ? 'block' : 'none'; if (v.fileId) dl.href = 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(v.fileId);
+    $('del-btn').style.display = v.fileId ? 'block' : 'none';
+  }
 }
-async function openDash() {
-  $('dash').style.display = 'flex'; $('d-rows').innerHTML = '';
+
+/* ---------- صلاحيات الأدمن على الملفات ---------- */
+async function deleteFile() {
+  if (!selected || !selected.fileId) return alert('اختر ملفًا أولًا');
+  if (!confirm('حذف نهائي للملف (طلب ' + selected.req + ' — ' + selected.company + ')؟ لا يمكن التراجع.')) return;
   try {
-    const [d, s] = await Promise.all([api('storage'), api('search', { q: '' })]);
-    const gb = n => (n / 1073741824).toFixed(2), mb = n => (n / 1048576).toFixed(1);
-    $('d-storage').textContent = 'المستخدم ' + gb(d.used) + ' من ' + gb(d.limit) + ' جيجا — المتبقي ' + gb(d.limit - d.used) + ' جيجا';
-    $('d-bar').style.width = Math.min(100, d.used / d.limit * 100) + '%';
-    const map = {};
-    s.videos.forEach(v => { const c = map[v.company] || (map[v.company] = { n: 0, b: 0 }); c.n++; c.b += Number(v.size || 0); });
-    const names = Object.keys(map).sort((x, y) => map[y].n - map[x].n);
-    $('d-detail').textContent = s.videos.length >= 100 ? 'تنبيه: جدول الشركات محسوب من آخر 100 فيديو فقط' : '';
-    $('k-sent').textContent = d.videosCount; $('k-stored').textContent = names.length; $('k-mb').textContent = mb(d.videosBytes);
-    names.forEach(n => { const tr = document.createElement('tr'); [n, map[n].n, mb(map[n].b)].forEach(x => { const td = document.createElement('td'); td.textContent = x; tr.appendChild(td); }); $('d-rows').appendChild(tr); });
-    if (!names.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 3; td.textContent = 'لا توجد فيديوهات بعد'; tr.appendChild(td); $('d-rows').appendChild(tr); }
-  } catch (e) { $('d-storage').textContent = 'خطأ: ' + e.message; }
+    await api('deleteVideo', { id: selected.id });
+    selected = null; $('frame').src = 'about:blank'; $('frame').style.display = 'none'; $('ph').style.display = 'block'; $('ph').textContent = 'تم حذف الملف';
+    $('file-info').textContent = 'لم تختر ملفًا بعد'; $('dl').style.display = 'none'; $('del-btn').style.display = 'none'; $('now-title').textContent = 'اختر ملفًا من القائمة';
+    search(); loadStorage();
+  } catch (e) { alert(e.message); }
+}
+async function archiveReq() {
+  if (!selected || !selected.fileId) return alert('اختر ملفًا من الطلب أولًا');
+  const path = $('arch-path').value.trim();
+  if (!path) return alert('اكتب مسار الأرشفة أولًا');
+  if (!confirm('نقل ملفات طلب ' + selected.req + ' إلى المسار: ' + path + '/' + selected.req + ' ؟')) return;
+  try { const d = await api('archive', { id: selected.id, path }); alert('تم نقل ' + d.moved + ' ملف إلى: ' + d.path); selected = null; search(); }
+  catch (e) { alert(e.message); }
 }
 async function loadStorage() {
   try {
     const d = await api('storage'), gb = n => (n / 1073741824).toFixed(2), mb = n => (n / 1048576).toFixed(1);
     $('storage-text').textContent = 'المستخدم ' + gb(d.used) + ' من ' + gb(d.limit) + ' جيجا';
-    $('storage-bar').style.width = Math.min(100, d.used / d.limit * 100) + '%';
-    $('storage-detail').textContent = 'المتبقي: ' + gb(d.limit - d.used) + ' جيجا — فيديوهات النظام: ' + d.videosCount + ' (' + mb(d.videosBytes) + ' ميجا)';
+    $('storage-bar').style.width = (d.limit ? Math.min(100, d.used / d.limit * 100) : 0) + '%';
+    $('storage-detail').textContent = 'المتبقي: ' + gb(d.limit - d.used) + ' جيجا — ملفات النظام: ' + d.videosCount + ' (' + mb(d.videosBytes) + ' ميجا)';
+    if (d.archivePath && !$('arch-path').value) $('arch-path').value = d.archivePath;
   } catch (e) { $('storage-text').textContent = 'تعذر قراءة المساحة'; }
 }
 
-const CHUNK = 1572864; /* 6 x 256KB */
+/* ---------- لوحة المتابعة ---------- */
+async function openDash() {
+  $('dash').style.display = 'flex'; const body = $('d-body'); body.textContent = 'جارٍ التحميل...';
+  try { renderDash(await api('dashboard'), body); } catch (e) { body.textContent = 'خطأ: ' + e.message; }
+}
+function renderDash(d, root) {
+  root.innerHTML = '';
+  const gb = n => (n / 1073741824).toFixed(2), mb = n => (n / 1048576).toFixed(1);
+  const pct = d.limit ? d.used / d.limit * 100 : 0, trig = d.limit ? d.trigger * 1073741824 / d.limit * 100 : 0;
+  const sc = h('div', 'dcard'); sc.append(h('div', 'dt', 'مساحة Google Drive'), h('div', 'big', gb(d.used) + ' / ' + gb(d.limit) + ' جيجا'));
+  const bar = h('div', 'sbar'), fill = h('div', 'sfill' + (trig && pct >= trig ? ' hot' : '')), mk = h('div', 'smark');
+  fill.style.width = Math.min(100, pct) + '%'; mk.style.insetInlineStart = Math.min(100, trig) + '%'; bar.append(fill, mk); sc.append(bar);
+  sc.append(h('div', 'small', 'المتبقي ' + gb(d.limit - d.used) + ' جيجا — الخط الأحمر: بداية الحذف التلقائي عند ' + d.trigger + ' جيجا، ويوفر ' + d.free + ' جيجا فارغة'));
+  root.append(sc);
+  const g = h('div', 'dgrid');
+  [['فيديوهات', d.videos], ['ريكوردات', d.records], ['شركات', d.companiesCount], ['موظفين', d.employees], ['مراجعين', d.reviewers], ['مؤرشف', d.archived], ['محذوف', d.removed], ['الحجم (ميجا)', mb(d.bytes)]]
+    .forEach(k => { const c = h('div', 'kpi'); c.append(h('b', '', k[1]), h('span', '', k[0])); g.append(c); });
+  root.append(g);
+  /* رسم الرفع اليومي */
+  const cc = h('div', 'dcard'); cc.append(h('div', 'dt', 'الملفات المرفوعة آخر 14 يوم'));
+  const ns = 'http://www.w3.org/2000/svg', W = 900, H = 110, bw = W / d.daily.length, max = Math.max(1, ...d.daily.map(x => x.n));
+  const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (H + 22)); svg.setAttribute('class', 'chart');
+  d.daily.forEach((x, i) => {
+    const bh = x.n / max * (H - 20), r = document.createElementNS(ns, 'rect');
+    r.setAttribute('class', 'b'); r.setAttribute('x', i * bw + 5); r.setAttribute('width', bw - 10); r.setAttribute('y', H - bh); r.setAttribute('height', Math.max(bh, x.n ? 2 : 0)); r.setAttribute('rx', 3); svg.append(r);
+    if (x.n) { const t = document.createElementNS(ns, 'text'); t.setAttribute('class', 'n'); t.setAttribute('x', i * bw + bw / 2); t.setAttribute('y', H - bh - 4); t.textContent = x.n; svg.append(t); }
+    if (i % 2 === 0 || i === d.daily.length - 1) { const t = document.createElementNS(ns, 'text'); t.setAttribute('class', 'd'); t.setAttribute('x', i * bw + bw / 2); t.setAttribute('y', H + 14); t.textContent = x.d.slice(5); svg.append(t); }
+  });
+  cc.append(svg); root.append(cc);
+  /* جدول الشركات */
+  const tc = h('div', 'dcard'); tc.append(h('div', 'dt', 'كل شركة أرسلت كام'));
+  const wrap = h('div'); wrap.style.overflowX = 'auto';
+  const tb = h('table'), th = h('tr'); ['الشركة', 'فيديوهات', 'ريكوردات', 'الحجم (ميجا)', 'الحصة', 'الموظفين', 'آخر رفع'].forEach(x => th.append(h('th', '', x)));
+  const hd = h('thead'); hd.append(th); tb.append(hd);
+  const bd = h('tbody');
+  d.companies.forEach(c => {
+    const tr = h('tr'); [c.company, c.videos, c.records, mb(c.bytes)].forEach(x => tr.append(h('td', '', x)));
+    const td = h('td'), sh = h('div', 'share'), si = h('div'); si.style.width = (d.bytes ? c.bytes / d.bytes * 100 : 0) + '%'; sh.append(si); td.append(sh); tr.append(td);
+    tr.append(h('td', '', c.employees + ' / ' + d.userLimit), h('td', '', c.last || '—')); bd.append(tr);
+  });
+  if (!d.companies.length) { const tr = h('tr'), td = h('td', '', 'لا توجد شركات بعد'); td.colSpan = 7; tr.append(td); bd.append(tr); }
+  tb.append(bd); wrap.append(tb); tc.append(wrap); root.append(tc);
+  /* آخر النشاط */
+  const rc = h('div', 'dcard'); rc.append(h('div', 'dt', 'آخر عمليات الرفع'));
+  d.recent.forEach(v => { const r = h('div', 'rec'); r.append(h('span', '', (KIND[v.kind] || '🎬') + ' طلب ' + v.req + ' — ' + v.company + ' — ' + v.employee + (v.removed ? ' (محذوف)' : '')), h('span', 'm', v.at + ' — ' + mb(v.size) + ' م')); rc.append(r); });
+  if (!d.recent.length) rc.append(h('div', 'small', 'لا توجد عمليات رفع بعد'));
+  root.append(rc);
+}
+
+/* ---------- الرفع (فيديو و/أو ريكورد) ---------- */
 function b64(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onerror = () => rej(new Error('تعذرت قراءة الملف')); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(blob); }); }
 async function sendChunk(uploadId, f, start, tries = 4) {
   const end = Math.min(start + CHUNK, f.size), data = await b64(f.slice(start, end));
@@ -184,56 +302,76 @@ async function sendChunk(uploadId, f, start, tries = 4) {
     catch (e) { if (i >= tries || /انتهت جلسة|غير مصرح/.test(e.message)) throw e; await new Promise(r => setTimeout(r, 1500 * i)); }
   }
 }
-async function uploadVideo() {
-  const f = $('file-upload').files[0], req = $('req-number').value.trim(), st = $('upload-status'), btn = $('upload-btn');
-  if (!f || !req) return alert('اختر فيديو وأدخل رقم الطلب');
-  if (!f.type.startsWith('video/')) return alert('الملف ليس فيديو');
-  if (f.size > MAX) return alert('حجم الفيديو أكبر من 500 ميجا');
-  btn.disabled = true;
+async function uploadOne(f, req, kind, label, st) {
+  st.textContent = 'تجهيز ' + label + '...';
+  const { uploadId } = await api('initUpload', { req, kind, size: f.size, fileName: f.name, mimeType: f.type || '' });
+  let fileId = null;
+  for (let start = 0; start < f.size; start += CHUNK) {
+    st.textContent = 'جارٍ رفع ' + label + '... ' + Math.round(start / f.size * 100) + '%';
+    const r = await sendChunk(uploadId, f, start); if (r.done) fileId = r.fileId;
+  }
+  if (!fileId) throw new Error('Drive لم يؤكد اكتمال رفع ' + label);
+  await api('finishUpload', { fileId, req, kind });
+}
+async function uploadAll() {
+  const v = $('file-video').files[0], r = $('file-record').files[0], req = $('req-number').value.trim(), st = $('upload-status'), btn = $('upload-btn');
+  if (!req) return alert('اكتب رقم الطلب');
+  if (!v && !r) return alert('اختر فيديو أو ريكورد أو الاتنين');
+  if (v && !(v.type.startsWith('video/') || /\.(mp4|mov|mkv|3gp|webm|avi|m4v)$/i.test(v.name))) return alert('ملف الفيديو غير صحيح');
+  if (r && !(r.type.startsWith('audio/') || /\.(amr|m4a|mp3|wav|aac|ogg|opus|3gp|wma|flac)$/i.test(r.name))) return alert('ملف الريكورد غير صحيح (لازم ملف صوتي)');
+  if ((v && v.size > MAX) || (r && r.size > MAX)) return alert('الحد الأقصى 500 ميجا للملف');
+  btn.disabled = true; const done = [];
   try {
-    st.textContent = 'جارٍ التجهيز...';
-    const { uploadId } = await api('initUpload', { req, size: f.size, fileName: f.name, mimeType: f.type || 'video/mp4' });
-    let fileId = null;
-    for (let start = 0; start < f.size; start += CHUNK) {
-      st.textContent = 'جارٍ الرفع إلى Drive... ' + Math.round(start / f.size * 100) + '%';
-      const r = await sendChunk(uploadId, f, start);
-      if (r.done) fileId = r.fileId;
-    }
-    if (!fileId) throw new Error('Drive لم يؤكد اكتمال الرفع');
-    st.textContent = 'جارٍ الحفظ...';
-    await api('finishUpload', { fileId, req });
-    st.textContent = 'تم رفع الفيديو بنجاح';
-    $('file-upload').value = ''; $('search-input').value = req; search();
-  } catch (e) { st.textContent = 'فشل الرفع: ' + e.message; alert('فشل الرفع: ' + e.message); }
+    if (v) { await uploadOne(v, req, 'video', 'الفيديو', st); done.push('الفيديو'); }
+    if (r) { await uploadOne(r, req, 'record', 'الريكورد', st); done.push('الريكورد'); }
+    st.textContent = 'تم رفع ' + done.join(' و') + ' بنجاح';
+    $('file-video').value = ''; $('file-record').value = ''; $('search-input').value = req; search();
+  } catch (e) { st.textContent = 'فشل الرفع: ' + e.message + (done.length ? ' (تم رفع ' + done.join(' و') + ')' : ''); alert('فشل الرفع: ' + e.message); }
   finally { btn.disabled = false; }
 }
 
+/* ---------- إدارة الحسابات ---------- */
 const MT = { company_admin: ['إدارة حسابات الشركات', 'اسم الشركة'], reviewer: ['حساب المراجعين (يوزر واحد لكل مراجعي الهيئة)', 'اسم الحساب'], employee: ['إدارة حسابات الموظفين', 'اسم الموظف'] };
-function openModal(role) { modalRole = role; $('m-title').textContent = MT[role][0]; $('m-name-l').textContent = MT[role][1]; ['m-name', 'm-user', 'm-pass'].forEach(i => $(i).value = ''); $('m-form').style.display = (S.user.role === 'admin' && role === 'employee') ? 'none' : 'block'; $('modal').style.display = 'flex'; loadUsers(); }
+async function openModal(role) {
+  modalRole = role; $('m-title').textContent = MT[role][0]; $('m-name-l').textContent = MT[role][1];
+  ['m-name', 'm-user', 'm-pass'].forEach(i => $(i).value = '');
+  const adminEmp = S.user.role === 'admin' && role === 'employee';
+  $('m-company-g').style.display = adminEmp ? 'block' : 'none';
+  $('modal').style.display = 'flex';
+  if (adminEmp) { try { const d = await api('listUsers'), sel = $('m-company'); sel.innerHTML = ''; d.users.filter(u => u.role === 'company_admin').forEach(u => { const o = h('option', '', u.name); o.value = u.company; sel.append(o); }); } catch (e) {} }
+  loadUsers();
+}
 function closeModal() { $('modal').style.display = 'none'; }
 async function createUser() {
   try {
-    if (S.user.role === 'company_admin') { const l = await api('listUsers'); if (l.users.filter(u => u.role === 'employee').length >= 10) return alert('وصلت للحد الأقصى: 10 حسابات'); }
-    await api('createUser', { role: modalRole, name: $('m-name').value, username: $('m-user').value, password: $('m-pass').value });
-    ['m-name', 'm-user', 'm-pass'].forEach(i => $(i).value = ''); loadUsers(); } catch (e) { alert(e.message); }
+    const data = { role: modalRole, name: $('m-name').value, username: $('m-user').value, password: $('m-pass').value };
+    if (S.user.role === 'admin' && modalRole === 'employee') data.company = $('m-company').value;
+    await api('createUser', data);
+    ['m-name', 'm-user', 'm-pass'].forEach(i => $(i).value = ''); loadUsers();
+  } catch (e) { alert(e.message); }
 }
 async function loadUsers() {
   const box = $('m-list'); box.textContent = 'جارٍ التحميل...';
   try {
     const d = await api('listUsers'); box.innerHTML = '';
-    d.users.filter(u => u.role === modalRole).forEach(u => {
-      const el = document.createElement('div'); el.className = 'urow';
-      const t = document.createElement('span'); t.textContent = u.name + ' (' + u.username + ')' + (S.user.role === 'admin' && u.role === 'employee' ? ' — ' + u.company : '') + (u.active ? '' : ' — موقوف');
-      const a = document.createElement('button'); a.className = 'btn ' + (u.active ? 'danger' : 'ok'); a.textContent = u.active ? 'إيقاف' : 'تفعيل';
+    const list = d.users.filter(u => u.role === modalRole), admin = S.user.role === 'admin';
+    list.forEach(u => {
+      const el = h('div', 'urow');
+      el.append(h('span', '', u.name + ' (' + u.username + ')' + (admin && u.role === 'employee' ? ' — ' + u.company : '') + (u.active ? '' : ' — موقوف')));
+      const bt = h('div', 'bt');
+      const a = h('button', 'btn ' + (u.active ? 'danger' : 'ok'), u.active ? 'إيقاف' : 'تفعيل');
       a.onclick = async () => { try { await api('setActive', { username: u.username, active: !u.active }); loadUsers(); } catch (e) { alert(e.message); } };
-      const p = document.createElement('button'); p.className = 'btn'; p.textContent = 'كلمة مرور';
+      const p = h('button', 'btn', 'كلمة مرور');
       p.onclick = async () => { const np = prompt('كلمة المرور الجديدة'); if (!np) return; try { await api('resetPass', { username: u.username, password: np }); alert('تم التغيير'); } catch (e) { alert(e.message); } };
-      el.append(t, a, p); box.appendChild(el);
+      const x = h('button', 'btn danger', 'حذف');
+      x.onclick = async () => { if (!confirm('حذف الحساب ' + u.username + ' نهائيًا؟')) return; try { await api('deleteUser', { username: u.username }); loadUsers(); } catch (e) { alert(e.message); } };
+      bt.append(a, p, x); el.append(bt); box.appendChild(el);
     });
-    $('m-count').textContent = (S.user.role === 'company_admin') ? 'عدد الحسابات: ' + box.children.length + ' من 10' : '';
-    if (!box.children.length) box.textContent = 'لا توجد حسابات بعد';
+    $('m-count').textContent = S.user.role === 'company_admin' ? 'عدد الحسابات: ' + list.length + ' من 10' : '';
+    if (!list.length) box.textContent = 'لا توجد حسابات بعد';
   } catch (e) { box.textContent = e.message; }
 }
 
+applyTheme(document.documentElement.getAttribute('data-theme'));
 if (S) start();
 </script></body></html>
