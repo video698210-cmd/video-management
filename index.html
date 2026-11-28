@@ -56,7 +56,29 @@ select.fc{appearance:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:right}th{color:var(--muted);font-weight:600;font-size:12px}
 .share{height:6px;background:var(--border);border-radius:3px;min-width:60px;overflow:hidden}.share>div{height:100%;background:var(--accent)}
 .rec{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}.rec:last-child{border:0}.rec .m{color:var(--muted);font-size:12px;white-space:nowrap}
+/* dashboard (board) */
+.mc.xl{width:1180px;max-width:98vw;padding:16px}
+.dboard{--dbg:#0b1530;--dtile:linear-gradient(165deg,#18284f,#101c3d);--dtext:#e8eefc;--dmuted:#8fa3cf;--dline:#27396f;--dborder:#ffffff14;background:var(--dbg);border-radius:18px;padding:14px;color:var(--dtext)}
+[data-theme="light"] .dboard{--dbg:#e8eef9;--dtile:#ffffff;--dtext:#10204a;--dmuted:#5b6b94;--dline:#d5ddf0;--dborder:#c9d4ec}
+.bgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.tile{background:var(--dtile);border:1px solid var(--dborder);border-radius:26px;padding:14px 16px;box-shadow:0 8px 22px #0005;min-height:170px;min-width:0}
+.tile h4{font-size:13px;font-weight:600;color:var(--dmuted);margin-bottom:8px;text-align:center}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}
+.kpitile{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.kpitile h4{font-size:16px;color:var(--dtext)}.kv{font-size:46px;font-weight:800;color:var(--dtext);line-height:1.1}
+.lc{width:100%;height:auto;direction:ltr;display:block}.lt{fill:var(--dmuted);font-size:10px}.lv{fill:var(--dtext);font-size:11px;font-weight:700}
+.dwrap{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap}
+.dsv{width:118px;height:118px;flex:none}
+.lg{font-size:11px;color:var(--dtext)}.lgi{display:flex;gap:6px;align-items:center;margin:4px 0}.lgi i{width:10px;height:10px;border-radius:2px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chip{background:var(--dtile);border:1px solid var(--dborder);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--dmuted)}.chip b{color:var(--dtext);margin-inline-start:6px}
+.dboard table{width:100%;border-collapse:collapse;font-size:12px}.dboard th{color:var(--dmuted);font-weight:600;border-bottom:1px solid var(--dline);padding:6px 4px;text-align:right}.dboard td{border-bottom:1px solid var(--dline);padding:7px 4px;text-align:right;color:var(--dtext)}
+.dboard .rec{border-color:var(--dline);color:var(--dtext)}.dboard .rec .m{color:var(--dmuted)}
+.dboard .small{color:var(--dmuted);text-align:center}
+.bar2{height:6px;background:var(--dline);border-radius:3px;min-width:50px;overflow:hidden}.bar2>div{height:100%;background:#38bdf8}
+#login-screen{background:radial-gradient(1200px 600px at 80% -10%,#10294f55,transparent 60%),repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 46px),var(--bg)}
+[data-theme="light"] #login-screen{background:radial-gradient(1200px 600px at 80% -10%,#bcd9ff66,transparent 60%),repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,#00000008 0 1px,transparent 1px 46px),var(--bg)}
 @media(max-width:800px){
+  .bgrid{grid-template-columns:1fr}.bgrid .tile{grid-column:auto!important}
   .dgrid{grid-template-columns:repeat(2,1fr)}
   #app.on{display:flex;flex-direction:column}
   .side{position:static;width:auto;height:auto;order:2;border-left:0}
@@ -176,7 +198,7 @@ function start() {
   if (r === 'reviewer') { $('search-lbl').textContent = 'ابحث برقم الطلب (يظهر الطلب المطابق فقط)'; $('search-input').placeholder = 'اكتب رقم الطلب كاملًا...'; }
   const m = $('manage-btns'); m.innerHTML = '';
   const add = (t, f) => { const x = h('button', 'btn', t); x.onclick = f; m.appendChild(x); };
-  if (r === 'admin') { add('📊 لوحة المتابعة', openDash); add('⚙️ حسابات الشركات', () => openModal('company_admin')); add('👥 حسابات الموظفين (كل الشركات)', () => openModal('employee')); add('👤 حساب المراجعين', () => openModal('reviewer')); }
+  if (r === 'admin') { add('📊 لوحة المتابعة', openDash); add('⏱ اختبار السرعة', speedTest); add('⚙️ حسابات الشركات', () => openModal('company_admin')); add('👥 حسابات الموظفين (كل الشركات)', () => openModal('employee')); add('👤 حساب المراجعين', () => openModal('reviewer')); }
   if (r === 'company_admin') add('+ إدارة حسابات الموظفين', () => openModal('employee'));
   $('manage-sec').style.display = m.children.length ? 'block' : 'none';
   if (r === 'admin') loadStorage();
@@ -247,51 +269,159 @@ async function loadStorage() {
 
 /* ---------- لوحة المتابعة ---------- */
 async function openDash() {
-  $('dash').style.display = 'flex'; const body = $('d-body'); body.textContent = 'جارٍ التحميل...';
+  $('dash').style.display = 'flex'; const body = $('d-body'); body.classList.remove('dboard'); body.textContent = 'جارٍ التحميل...';
   try { renderDash(await api('dashboard'), body); } catch (e) { body.textContent = 'خطأ: ' + e.message; }
 }
+let _gid = 0;
+const NS = 'http://www.w3.org/2000/svg', PAL = ['#fbbf24', '#f08a3c', '#38bdf8', '#ef4444', '#a78bfa', '#34d399'];
+const sv = (t, a, p) => { const e = document.createElementNS(NS, t); if (a) for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+const cut = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+function smooth(pts, lo, hi) {
+  if (pts.length < 2) return '';
+  const cl = y => lo == null ? y : Math.min(hi, Math.max(lo, y));
+  let d = 'M' + pts[0][0] + ',' + pts[0][1];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2, t = 0.2;
+    d += ' C' + (p1[0] + (p2[0] - p0[0]) * t) + ',' + cl(p1[1] + (p2[1] - p0[1]) * t) + ' ' + (p2[0] - (p3[0] - p1[0]) * t) + ',' + cl(p2[1] - (p3[1] - p1[1]) * t) + ' ' + p2[0] + ',' + p2[1];
+  }
+  return d;
+}
+function lineChart(series, labels) {
+  const W = 600, H = 170, px = 14, top = 16, base = H - 22, id = 'g' + (++_gid), n = labels.length;
+  const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'lc' }), defs = sv('defs', null, svg);
+  const f = sv('filter', { id, x: '-20%', y: '-60%', width: '140%', height: '220%' }, defs); sv('feGaussianBlur', { stdDeviation: 5 }, f);
+  const max = Math.max(1, ...series.flatMap(s => s.vals)), step = (W - 2 * px) / Math.max(1, n - 1);
+  sv('line', { x1: px, x2: W - px, y1: base, y2: base, stroke: 'var(--dtext)', 'stroke-width': 1.5, opacity: .75 }, svg);
+  series.forEach(s => {
+    const dd = smooth(s.vals.map((v, i) => [px + i * step, base - (v / max) * (base - top)]), top, base);
+    sv('path', { d: dd, fill: 'none', stroke: s.color, 'stroke-width': 8, opacity: .45, filter: 'url(#' + id + ')', 'stroke-linecap': 'round' }, svg);
+    sv('path', { d: dd, fill: 'none', stroke: s.color, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, svg);
+  });
+  labels.forEach((l, i) => { if (i % 2 === 0 || i === n - 1) sv('text', { x: px + i * step, y: H - 6, 'text-anchor': 'middle', class: 'lt' }, svg).textContent = l; });
+  return svg;
+}
+function legend(items) { const l = h('div', 'lg'); items.forEach(it => { const r = h('div', 'lgi'), i = h('i'); i.style.background = it.color; r.append(i, h('span', '', cut(it.label, 14) + ' (' + it.value + ')')); l.append(r); }); return l; }
+function donut(items) {
+  const total = items.reduce((s, x) => s + x.value, 0) || 1, r = 34, c = 2 * Math.PI * r, wrap = h('div', 'dwrap');
+  const svg = sv('svg', { viewBox: '0 0 100 100', class: 'dsv' }, wrap), g = sv('g', { transform: 'rotate(-90 50 50)' }, svg);
+  sv('circle', { cx: 50, cy: 50, r, fill: 'none', stroke: 'var(--dline)', 'stroke-width': 16 }, g);
+  let off = 0;
+  items.forEach(it => { const len = it.value / total * c; if (len > 0) sv('circle', { cx: 50, cy: 50, r, fill: 'none', stroke: it.color, 'stroke-width': 16, 'stroke-dasharray': len + ' ' + (c - len), 'stroke-dashoffset': -off }, g); off += len; });
+  wrap.append(legend(items)); return wrap;
+}
+function pie(items) {
+  const total = items.reduce((s, x) => s + x.value, 0), wrap = h('div', 'dwrap'), svg = sv('svg', { viewBox: '0 0 100 100', class: 'dsv' }, wrap), R = 40;
+  if (!total) sv('text', { x: 50, y: 54, 'text-anchor': 'middle', class: 'lt' }, svg).textContent = 'لا بيانات';
+  else {
+    let a = -Math.PI / 2;
+    items.forEach((it, i) => {
+      const ang = it.value / total * 2 * Math.PI; if (ang <= 0) return;
+      const m = a + ang / 2, ex = i === 0 && items.length > 1 ? 3 : 0, tr = 'translate(' + Math.cos(m) * ex + ' ' + Math.sin(m) * ex + ')';
+      if (it.value === total) sv('circle', { cx: 50, cy: 50, r: R, fill: it.color }, svg);
+      else sv('path', { d: 'M50,50 L' + (50 + R * Math.cos(a)) + ',' + (50 + R * Math.sin(a)) + ' A' + R + ',' + R + ' 0 ' + (ang > Math.PI ? 1 : 0) + ' 1 ' + (50 + R * Math.cos(a + ang)) + ',' + (50 + R * Math.sin(a + ang)) + ' Z', fill: it.color, transform: tr, stroke: 'var(--dbg)', 'stroke-width': 1 }, svg);
+      a += ang;
+    });
+  }
+  wrap.append(legend(items)); return wrap;
+}
+function gauge(pct, hot) {
+  const r = 38, c = 2 * Math.PI * r, p = Math.max(0, Math.min(100, pct)), wrap = h('div', 'dwrap');
+  const svg = sv('svg', { viewBox: '0 0 100 100', class: 'dsv', style: 'width:150px;height:150px' }, wrap), g = sv('g', { transform: 'rotate(-90 50 50)' }, svg);
+  sv('circle', { cx: 50, cy: 50, r, fill: 'none', stroke: 'var(--dline)', 'stroke-width': 13 }, g);
+  sv('circle', { cx: 50, cy: 50, r, fill: 'none', stroke: hot ? '#ef4444' : '#f08a3c', 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-dasharray': (p / 100 * c) + ' ' + c }, g);
+  sv('text', { x: 50, y: 57, 'text-anchor': 'middle', style: 'font-size:20px;font-weight:800;fill:var(--dtext)' }, svg).textContent = Math.round(pct) + '%';
+  return wrap;
+}
+function peopleBars(items) {
+  const W = 280, H = 150, base = H - 24, top = 30, n = Math.max(1, items.length), slot = W / n, bw = 20, cols = ['#fbbf24', '#38bdf8', '#f08a3c', '#ef4444'];
+  const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'lc' }), defs = sv('defs', null, svg), max = Math.max(1, ...items.map(x => x.value));
+  cols.forEach((c, i) => { const g = sv('linearGradient', { id: 'pb' + i, x1: 0, y1: 0, x2: 0, y2: 1 }, defs); sv('stop', { offset: '0%', 'stop-color': c }, g); sv('stop', { offset: '100%', 'stop-color': c, 'stop-opacity': .35 }, g); });
+  sv('line', { x1: 6, x2: W - 6, y1: base, y2: base, stroke: 'var(--dtext)', 'stroke-width': 1.2, opacity: .7 }, svg);
+  items.forEach((it, i) => {
+    const cx = slot * i + slot / 2, bh = Math.max(8, it.value / max * (base - top - 6)), y = base - bh, k = i % 4;
+    sv('rect', { x: cx - bw / 2, y, width: bw, height: bh, rx: 9, fill: 'url(#pb' + k + ')' }, svg);
+    sv('circle', { cx, cy: y - 7, r: 8, fill: cols[k] }, svg);
+    sv('text', { x: cx, y: y - 19, 'text-anchor': 'middle', class: 'lv' }, svg).textContent = it.value;
+    sv('text', { x: cx, y: H - 8, 'text-anchor': 'middle', class: 'lt' }, svg).textContent = cut(it.label, 9);
+  });
+  return svg;
+}
+function hbars(rows) {
+  const rowH = 52, W = 400, H = Math.max(70, rows.length * rowH + 4), colr = ['#f08a3c', '#38bdf8', '#ef4444'];
+  const max = Math.max(1, ...rows.flatMap(r => r.bars)), svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'lc' });
+  rows.forEach((r, i) => {
+    const y0 = i * rowH + 4;
+    sv('text', { x: W - 4, y: y0 + rowH / 2 + 2, 'text-anchor': 'end', class: 'lt', style: 'font-size:11px' }, svg).textContent = cut(r.label, 10);
+    sv('line', { x1: 312, x2: 312, y1: y0, y2: y0 + 42, stroke: 'var(--dline)' }, svg);
+    r.bars.forEach((v, j) => { const len = v / max * 205, y = y0 + j * 14; sv('rect', { x: 310 - len, y, width: len, height: 10, rx: 2, fill: colr[j] }, svg); sv('text', { x: 305 - len, y: y + 9, 'text-anchor': 'end', class: 'lt' }, svg).textContent = v; });
+  });
+  return svg;
+}
+function kpiTile(title, val, span) { const t = h('div', 'tile kpitile s' + span); t.append(h('h4', '', title), h('div', 'kv', val)); return t; }
+function tile(title, span, ...kids) { const t = h('div', 'tile s' + span); if (title) t.append(h('h4', '', title)); t.append(...kids); return t; }
+
 function renderDash(d, root) {
-  root.innerHTML = '';
-  const gb = n => (n / 1073741824).toFixed(2), mb = n => (n / 1048576).toFixed(1);
-  const pct = d.limit ? d.used / d.limit * 100 : 0, trig = d.limit ? d.trigger * 1073741824 / d.limit * 100 : 0;
-  const sc = h('div', 'dcard'); sc.append(h('div', 'dt', 'مساحة Google Drive'), h('div', 'big', gb(d.used) + ' / ' + gb(d.limit) + ' جيجا'));
-  const bar = h('div', 'sbar'), fill = h('div', 'sfill' + (trig && pct >= trig ? ' hot' : '')), mk = h('div', 'smark');
-  fill.style.width = Math.min(100, pct) + '%'; mk.style.insetInlineStart = Math.min(100, trig) + '%'; bar.append(fill, mk); sc.append(bar);
-  sc.append(h('div', 'small', 'المتبقي ' + gb(d.limit - d.used) + ' جيجا — الخط الأحمر: بداية الحذف التلقائي عند ' + d.trigger + ' جيجا، ويوفر ' + d.free + ' جيجا فارغة'));
-  root.append(sc);
-  const g = h('div', 'dgrid');
-  [['فيديوهات', d.videos], ['ريكوردات', d.records], ['شركات', d.companiesCount], ['موظفين', d.employees], ['مراجعين', d.reviewers], ['مؤرشف', d.archived], ['محذوف', d.removed], ['الحجم (ميجا)', mb(d.bytes)]]
-    .forEach(k => { const c = h('div', 'kpi'); c.append(h('b', '', k[1]), h('span', '', k[0])); g.append(c); });
-  root.append(g);
-  /* رسم الرفع اليومي */
-  const cc = h('div', 'dcard'); cc.append(h('div', 'dt', 'الملفات المرفوعة آخر 14 يوم'));
-  const ns = 'http://www.w3.org/2000/svg', W = 900, H = 110, bw = W / d.daily.length, max = Math.max(1, ...d.daily.map(x => x.n));
-  const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (H + 22)); svg.setAttribute('class', 'chart');
-  d.daily.forEach((x, i) => {
-    const bh = x.n / max * (H - 20), r = document.createElementNS(ns, 'rect');
-    r.setAttribute('class', 'b'); r.setAttribute('x', i * bw + 5); r.setAttribute('width', bw - 10); r.setAttribute('y', H - bh); r.setAttribute('height', Math.max(bh, x.n ? 2 : 0)); r.setAttribute('rx', 3); svg.append(r);
-    if (x.n) { const t = document.createElementNS(ns, 'text'); t.setAttribute('class', 'n'); t.setAttribute('x', i * bw + bw / 2); t.setAttribute('y', H - bh - 4); t.textContent = x.n; svg.append(t); }
-    if (i % 2 === 0 || i === d.daily.length - 1) { const t = document.createElementNS(ns, 'text'); t.setAttribute('class', 'd'); t.setAttribute('x', i * bw + bw / 2); t.setAttribute('y', H + 14); t.textContent = x.d.slice(5); svg.append(t); }
-  });
-  cc.append(svg); root.append(cc);
-  /* جدول الشركات */
-  const tc = h('div', 'dcard'); tc.append(h('div', 'dt', 'كل شركة أرسلت كام'));
-  const wrap = h('div'); wrap.style.overflowX = 'auto';
-  const tb = h('table'), th = h('tr'); ['الشركة', 'فيديوهات', 'ريكوردات', 'الحجم (ميجا)', 'الحصة', 'الموظفين', 'آخر رفع'].forEach(x => th.append(h('th', '', x)));
-  const hd = h('thead'); hd.append(th); tb.append(hd);
-  const bd = h('tbody');
-  d.companies.forEach(c => {
-    const tr = h('tr'); [c.company, c.videos, c.records, mb(c.bytes)].forEach(x => tr.append(h('td', '', x)));
-    const td = h('td'), sh = h('div', 'share'), si = h('div'); si.style.width = (d.bytes ? c.bytes / d.bytes * 100 : 0) + '%'; sh.append(si); td.append(sh); tr.append(td);
-    tr.append(h('td', '', c.employees + ' / ' + d.userLimit), h('td', '', c.last || '—')); bd.append(tr);
-  });
-  if (!d.companies.length) { const tr = h('tr'), td = h('td', '', 'لا توجد شركات بعد'); td.colSpan = 7; tr.append(td); bd.append(tr); }
-  tb.append(bd); wrap.append(tb); tc.append(wrap); root.append(tc);
-  /* آخر النشاط */
-  const rc = h('div', 'dcard'); rc.append(h('div', 'dt', 'آخر عمليات الرفع'));
-  d.recent.forEach(v => { const r = h('div', 'rec'); r.append(h('span', '', (KIND[v.kind] || '🎬') + ' طلب ' + v.req + ' — ' + v.company + ' — ' + v.employee + (v.removed ? ' (محذوف)' : '')), h('span', 'm', v.at + ' — ' + mb(v.size) + ' م')); rc.append(r); });
+  root.innerHTML = ''; root.classList.add('dboard');
+  const GiB = 1073741824, gb = n => (n / GiB).toFixed(2), mb = n => (n / 1048576).toFixed(1);
+  const pct = d.limit ? d.used / d.limit * 100 : 0, hot = d.limit && d.used >= d.trigger * GiB, files = d.videos + d.records;
+  const chips = h('div', 'chips');
+  [['موظفين', d.employees], ['مراجعين', d.reviewers], ['مؤرشف', d.archived], ['محذوف', d.removed], ['حجم الملفات', mb(d.bytes) + ' م'], ['المتبقي', gb(d.limit - d.used) + ' جيجا']].forEach(c => { const x = h('span', 'chip', c[0]); x.append(h('b', '', c[1])); chips.append(x); });
+  root.append(chips);
+  const labels = d.daily.map(x => x.d.slice(5)), daily = d.daily.map(x => x.n), sumD = daily.reduce((s, x) => s + x, 0);
+  let run = Math.max(0, files + d.removed - sumD); const cum = daily.map(v => (run += v));
+  const ma = daily.map((_, i) => { const a = daily.slice(Math.max(0, i - 2), i + 1); return +(a.reduce((s, x) => s + x, 0) / a.length).toFixed(2); });
+  const grid = h('div', 'bgrid'); root.append(grid);
+  grid.append(tile('إجمالي الملفات المرفوعة (تراكمي آخر 14 يوم)', 8, lineChart([{ vals: cum, color: '#7cb7ff' }], labels)), kpiTile('إجمالي الملفات', files, 2), kpiTile('الشركات', d.companiesCount, 2));
+  const comps = d.companies.map(c => ({ label: c.company, value: c.videos + c.records })).sort((x, y) => y.value - x.value);
+  const top = comps.slice(0, 5).map((c, i) => ({ ...c, color: PAL[i] })), rest = comps.slice(5).reduce((s, c) => s + c.value, 0);
+  if (rest) top.push({ label: 'أخرى', value: rest, color: '#64748b' });
+  const g1 = gauge(pct, hot); g1.append(h('div', 'small', gb(d.used) + ' / ' + gb(d.limit) + ' جيجا — الحذف التلقائي عند ' + d.trigger + ' جيجا'));
+  grid.append(
+    tile('ملفات كل شركة', 3, donut(top)),
+    tile('نوع الملفات', 3, pie([{ label: 'فيديو', value: d.videos, color: '#fbbf24' }, { label: 'ريكورد', value: d.records, color: '#38bdf8' }, { label: 'محذوف', value: d.removed, color: '#ef4444' }])),
+    tile('نسبة المساحة المستخدمة', 3, g1),
+    tile('أكثر الشركات رفعًا', 3, peopleBars(comps.slice(0, 4))));
+  const hb = hbars(d.companies.slice().sort((x, y) => (y.videos + y.records) - (x.videos + x.records)).slice(0, 6).map(c => ({ label: c.company, bars: [c.videos, c.records, c.removed] })));
+  const hl = legend([{ label: 'فيديو', value: '', color: '#f08a3c' }, { label: 'ريكورد', value: '', color: '#38bdf8' }, { label: 'محذوف', value: '', color: '#ef4444' }]); hl.style.cssText = 'display:flex;gap:12px;justify-content:center'; hl.querySelectorAll('span').forEach(s => s.textContent = s.textContent.replace(' ()', ''));
+  grid.append(tile('تفصيل الشركات', 5, hb, hl), tile('الرفع اليومي (الأزرق) والمتوسط المتحرك 3 أيام (البرتقالي)', 7, lineChart([{ vals: daily, color: '#4f8cff' }, { vals: ma, color: '#f08a3c' }], labels)));
+  /* جدول الشركات + آخر عمليات الرفع */
+  const tb = h('table'), hd = h('tr'); ['الشركة', 'فيديوهات', 'ريكوردات', 'الحجم (م)', 'الحصة', 'الموظفين', 'آخر رفع'].forEach(x => hd.append(h('th', '', x))); tb.append(hd);
+  d.companies.forEach(c => { const tr = h('tr'); [c.company, c.videos, c.records, mb(c.bytes)].forEach(x => tr.append(h('td', '', x))); const td = h('td'), b2 = h('div', 'bar2'), bi = h('div'); bi.style.width = (d.bytes ? c.bytes / d.bytes * 100 : 0) + '%'; b2.append(bi); td.append(b2); tr.append(td, h('td', '', c.employees + ' / ' + d.userLimit), h('td', '', c.last || '—')); tb.append(tr); });
+  if (!d.companies.length) { const tr = h('tr'), td = h('td', '', 'لا توجد شركات بعد'); td.colSpan = 7; tr.append(td); tb.append(tr); }
+  const wrap = h('div'); wrap.style.overflowX = 'auto'; wrap.append(tb);
+  const rc = h('div'); d.recent.forEach(v => { const r = h('div', 'rec'); r.append(h('span', '', (KIND[v.kind] || '🎬') + ' طلب ' + v.req + ' — ' + v.company + ' — ' + v.employee + (v.removed ? ' (محذوف)' : '')), h('span', 'm', v.at + ' — ' + mb(v.size) + ' م')); rc.append(r); });
   if (!d.recent.length) rc.append(h('div', 'small', 'لا توجد عمليات رفع بعد'));
-  root.append(rc);
+  grid.append(tile('كل شركة أرسلت كام', 7, wrap), tile('آخر عمليات الرفع', 5, rc));
+}
+
+/* ---------- اختبار السرعة (للأدمن) ---------- */
+async function speedTest() {
+  $('dash').style.display = 'flex'; const body = $('d-body'); body.innerHTML = ''; body.classList.remove('dboard');
+  const card = h('div', 'dcard'); body.append(card);
+  const say = t => { card.innerHTML = ''; card.append(h('div', 'dt', '⏱ اختبار السرعة'), h('div', '', t)); };
+  const one = async () => { const t = performance.now(); let ok = true; try { await api('search', { q: '1' }); } catch (e) { ok = false; } return { ms: performance.now() - t, ok }; };
+  const stat = a => { const m = a.map(x => x.ms).sort((x, y) => x - y); return { avg: m.reduce((s, x) => s + x, 0) / m.length, max: m[m.length - 1], fail: a.filter(x => !x.ok).length }; };
+  const sec = n => (n / 1000).toFixed(2) + ' ث';
+  const res = [];
+  say('1/3 بحث واحد ورا التاني (5 مرات)...');
+  const seq = []; for (let i = 0; i < 5; i++) seq.push(await one());
+  const cold = seq[0], warm = stat(seq.slice(1)); res.push(['أول طلب (تشغيل بارد)', sec(cold.ms), sec(cold.ms), cold.ok ? 0 : 1]);
+  res.push(['بحث عادي (متوسط 4 طلبات)', sec(warm.avg), sec(warm.max), warm.fail]);
+  for (const n of [10, 25]) {
+    say((n === 10 ? '2/3' : '3/3') + ' ' + n + ' مستخدمين بيبحثوا في نفس اللحظة...');
+    const t0 = performance.now(), arr = await Promise.all(Array.from({ length: n }, one)), tot = performance.now() - t0, s = stat(arr);
+    res.push([n + ' بحث متزامن (متوسط الطلب)', sec(s.avg), sec(s.max) + ' (الكل خلص في ' + sec(tot) + ')', s.fail]);
+  }
+  body.innerHTML = '';
+  const out = h('div', 'dcard'); out.append(h('div', 'dt', '⏱ نتيجة اختبار السرعة (من جهازك)'));
+  const tb = h('table'), hd = h('tr'); ['الاختبار', 'المتوسط', 'الأبطأ', 'أخطاء'].forEach(x => hd.append(h('th', '', x))); tb.append(hd);
+  res.forEach(r => { const tr = h('tr'); r.forEach(x => tr.append(h('td', '', x))); tb.append(tr); });
+  const wrap = h('div'); wrap.style.overflowX = 'auto'; wrap.append(tb); out.append(wrap);
+  const w = warm.avg / 1000, par = res[3], pf = res.slice(2).reduce((s, r) => s + r[3], 0);
+  const verdict = pf > 0 ? '⚠ ظهرت أخطاء تحت الضغط المتزامن: السيرفر بيوصل لحده مع عدد كبير في نفس اللحظة.' : (w < 2 ? '✅ السرعة ممتازة.' : w < 5 ? '🟡 السرعة مقبولة.' : '🔴 البحث بطيء.');
+  out.append(h('div', 'big', verdict));
+  out.append(h('div', 'small', 'الاختبار بيقيس البحث فقط، وبيشمل سرعة النت عندك. أول طلب أبطأ عادة لأن Apps Script بيصحى من النوم. للمقارنة: كرر الاختبار في وقت الذروة. أقل من 2 ثانية ممتاز، من 2 لـ 5 مقبول، أكتر من 5 بطيء.'));
+  body.append(out);
 }
 
 /* ---------- الرفع (فيديو و/أو ريكورد) ---------- */
