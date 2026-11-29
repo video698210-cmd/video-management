@@ -77,7 +77,24 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 .bar2{height:6px;background:var(--dline);border-radius:3px;min-width:50px;overflow:hidden}.bar2>div{height:100%;background:#38bdf8}
 #login-screen{background:radial-gradient(1200px 600px at 80% -10%,#10294f55,transparent 60%),repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 46px),var(--bg)}
 [data-theme="light"] #login-screen{background:radial-gradient(1200px 600px at 80% -10%,#bcd9ff66,transparent 60%),repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,#00000008 0 1px,transparent 1px 46px),var(--bg)}
+/* admin shell */
+.anav{display:none;position:fixed;right:0;top:0;bottom:0;width:200px;background:var(--panel);border-left:1px solid var(--border);flex-direction:column;padding:14px 10px;gap:4px;z-index:50;overflow-y:auto}
+.alogo{font-size:20px;font-weight:800;color:var(--accent);text-align:center;padding:6px 0 14px}
+.ni{display:block;width:100%;text-align:right;background:transparent;color:var(--text);border:0;padding:11px 12px;border-radius:10px;font-size:14px;cursor:pointer}
+.ni:hover{background:var(--card)}.ni.on{background:var(--sel);color:var(--accent);font-weight:700}
+.ni.tbtn{display:block;width:100%;padding:11px 12px;font-size:14px;margin:0;text-align:right}
+.nsp{flex:1}
+.adm .anav{display:flex}
+.adm .side{right:200px}.adm .main{margin-right:580px}.adm.wide .main{margin-right:200px}
+.adm.v-dash .side,.adm.v-dash .main{display:none}
+#dashview{display:none;position:fixed;top:0;bottom:0;left:0;right:200px;overflow:auto;padding:18px;background:var(--bg)}
+.adm.v-dash #dashview{display:block}
+.dvhead{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.dvt{font-size:22px;font-weight:800;flex:1;color:var(--text)}
+.dvhead .btn{width:auto;margin:0}
 @media(max-width:800px){
+  .anav{position:static;width:auto;flex-direction:row;flex-wrap:wrap;border-left:0;border-bottom:1px solid var(--border);order:0;padding:8px}.alogo,.nsp,.anav .credit{display:none}.ni{width:auto;padding:8px 10px;font-size:12px}.ni.tbtn{width:auto}
+  .adm .side{right:auto}.adm .main,.adm.wide .main{margin-right:0}
+  #dashview{position:static;order:1;padding:10px}
   .bgrid{grid-template-columns:1fr}.bgrid .tile{grid-column:auto!important}
   .dgrid{grid-template-columns:repeat(2,1fr)}
   #app.on{display:flex;flex-direction:column}
@@ -98,6 +115,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 </div></div>
 
 <div id="app">
+<nav class="anav" id="anav">
+<div class="alogo">GeoJobs</div>
+<button class="ni on" data-v="dash" onclick="admView('dash')">📊 لوحة التحكم</button>
+<button class="ni" data-v="data" onclick="admView('data')">🎬 البيانات (الفيديوهات)</button>
+<button class="ni" onclick="openModal('company_admin')">🏢 حسابات الشركات</button>
+<button class="ni" onclick="openModal('employee')">👥 حسابات الموظفين</button>
+<button class="ni" onclick="openModal('reviewer')">👤 حساب المراجعين</button>
+<button class="ni" onclick="speedTest()">⏱ اختبار السرعة</button>
+<div class="nsp"></div>
+<button class="ni tbtn" onclick="toggleTheme()">☀️ Light</button>
+<button class="ni" onclick="logout()" style="color:#ef4444">⎋ تسجيل الخروج</button>
+<div class="credit" style="margin-top:6px">Designed By <span>Mohamed Gomaa</span></div>
+</nav>
+<section id="dashview"><div class="dvhead"><div class="dvt">📊 لوحة التحكم</div><div class="chip" id="dv-who"></div><button class="btn ghost sbtn" onclick="loadDashView()">↻ تحديث</button></div><div id="dv-body">...</div></section>
 <aside class="side"><div>
 <h3 id="panel-title"></h3>
 <div class="lbl">المستخدم</div><div class="box" id="who"></div>
@@ -120,8 +151,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <div class="row"><a class="btn" id="dl" target="_blank" rel="noopener" style="display:none">⬇ تنزيل</a><button class="btn danger" id="del-btn" onclick="deleteFile()" style="display:none">🗑 حذف</button></div>
 <div class="lbl" style="margin-top:6px">مسار الأرشفة داخل Drive</div>
 <input id="arch-path" class="fc" placeholder="مثال: الأرشيف/2026" style="margin-bottom:8px">
+<button class="btn" onclick="savePath()" style="margin-bottom:8px">💾 حفظ المسار</button>
 <button class="btn ghost" onclick="archiveReq()">📁 أرشفة هذا الطلب في المسار</button>
 <div class="small">الأرشفة تنقل ملفات الطلب (فيديو وريكورد) إلى المسار داخل مجلد باسم رقم الطلب، وتحميها من الحذف التلقائي. المساحة لا تتحرر بالأرشفة.</div></div>
+
+<div id="zip-sec" class="sec" style="display:none"><div class="lbl acc">تنزيل الطلب</div>
+<button class="btn" id="zip-btn" onclick="zipReq()">⬇ تنزيل الطلب (ZIP)</button>
+<div class="small" id="zip-msg">يُضغط الطلب بكل ملفاته باسم رقم الطلب ويُحفظ أيضًا في مسار الأدمن على Drive.</div></div>
 
 <div id="manage-sec" class="sec" style="display:none"><div class="lbl acc">الإدارة</div><div id="manage-btns"></div></div>
 
@@ -195,14 +231,23 @@ function start() {
   $('upload-sec').style.display = r === 'employee' ? 'block' : 'none';
   $('file-sec').style.display = r === 'admin' ? 'block' : 'none';
   $('storage-sec').style.display = r === 'admin' ? 'block' : 'none';
+  $('zip-sec').style.display = (r === 'admin' || r === 'reviewer') ? 'block' : 'none';
   if (r === 'reviewer') { $('search-lbl').textContent = 'ابحث برقم الطلب (يظهر الطلب المطابق فقط)'; $('search-input').placeholder = 'اكتب رقم الطلب كاملًا...'; }
   const m = $('manage-btns'); m.innerHTML = '';
   const add = (t, f) => { const x = h('button', 'btn', t); x.onclick = f; m.appendChild(x); };
-  if (r === 'admin') { add('📊 لوحة المتابعة', openDash); add('⏱ اختبار السرعة', speedTest); add('⚙️ حسابات الشركات', () => openModal('company_admin')); add('👥 حسابات الموظفين (كل الشركات)', () => openModal('employee')); add('👤 حساب المراجعين', () => openModal('reviewer')); }
   if (r === 'company_admin') add('+ إدارة حسابات الموظفين', () => openModal('employee'));
   $('manage-sec').style.display = m.children.length ? 'block' : 'none';
-  if (r === 'admin') loadStorage();
+  if (r === 'admin') { $('app').classList.add('adm', 'v-dash'); $('dv-who').textContent = u.name; loadStorage(); loadDashView(); }
   search();
+}
+function admView(v) {
+  $('app').classList.toggle('v-dash', v === 'dash');
+  document.querySelectorAll('.anav .ni[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'dash') loadDashView();
+}
+async function loadDashView() {
+  const b = $('dv-body'); b.classList.remove('dboard'); b.textContent = 'جارٍ التحميل...';
+  try { renderDash(await api('dashboard'), b); } catch (e) { b.textContent = 'خطأ: ' + e.message; }
 }
 function debounceSearch() { clearTimeout(timer); timer = setTimeout(search, 350); }
 
@@ -248,6 +293,21 @@ async function deleteFile() {
     $('file-info').textContent = 'لم تختر ملفًا بعد'; $('dl').style.display = 'none'; $('del-btn').style.display = 'none'; $('now-title').textContent = 'اختر ملفًا من القائمة';
     search(); loadStorage();
   } catch (e) { alert(e.message); }
+}
+async function savePath() {
+  const path = $('arch-path').value.trim();
+  if (!path) return alert('اكتب المسار أولًا');
+  try { await api('savePath', { path }); alert('تم حفظ المسار: ' + path); } catch (e) { alert(e.message); }
+}
+async function zipReq() {
+  if (!selected) return alert('اختر ملفًا من الطلب أولًا');
+  const b = $('zip-btn'), m = $('zip-msg'); b.disabled = true; m.textContent = 'جارٍ ضغط الطلب... انتظر';
+  try {
+    const d = await api('zipReq', { req: selected.req });
+    m.textContent = 'تم ضغط ' + d.count + ' ملف وحفظه في: ' + d.path;
+    const a = document.createElement('a'); a.href = d.url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { m.textContent = e.message; }
+  b.disabled = false;
 }
 async function archiveReq() {
   if (!selected || !selected.fileId) return alert('اختر ملفًا من الطلب أولًا');
