@@ -58,14 +58,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 .rec{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}.rec:last-child{border:0}.rec .m{color:var(--muted);font-size:12px;white-space:nowrap}
 /* dashboard (board) */
 .mc.xl{width:1180px;max-width:98vw;padding:16px}
-.dboard{--dbg:#0b1530;--dtile:linear-gradient(165deg,#18284f,#101c3d);--dtext:#e8eefc;--dmuted:#8fa3cf;--dline:#27396f;--dborder:#ffffff14;background:var(--dbg);border-radius:18px;padding:14px;color:var(--dtext)}
+.dboard{--dbg:#0e1a38;--dtile:#15244b;--dtext:#e8eefc;--dmuted:#8fa3cf;--dline:#27396f;--dborder:#ffffff14;background:var(--dbg);border-radius:18px;padding:14px;color:var(--dtext)}
 [data-theme="light"] .dboard{--dbg:#e8eef9;--dtile:#ffffff;--dtext:#10204a;--dmuted:#5b6b94;--dline:#d5ddf0;--dborder:#c9d4ec}
 .bgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
 .tile{background:var(--dtile);border:1px solid var(--dborder);border-radius:26px;padding:14px 16px;box-shadow:0 8px 22px #0005;min-height:170px;min-width:0}
 .tile h4{font-size:13px;font-weight:600;color:var(--dmuted);margin-bottom:8px;text-align:center}
-.s2{grid-column:span 2}.s3{grid-column:span 3}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}.s16{grid-column:span 16}.s18{grid-column:span 18}.s4{grid-column:span 4}.s6{grid-column:span 6}
 .kpitile{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.kpitile h4{font-size:16px;color:var(--dtext)}.kv{font-size:46px;font-weight:800;color:var(--dtext);line-height:1.1}
+.kpitile h4{font-size:14px;color:var(--dtext)}.kpitile{min-height:96px}.kv{font-size:38px;font-weight:800;color:var(--dtext);line-height:1.1}
 .lc{width:100%;height:auto;direction:ltr;display:block}.lt{fill:var(--dmuted);font-size:10px}.lv{fill:var(--dtext);font-size:11px;font-weight:700}
 .dwrap{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap}
 .dsv{width:118px;height:118px;flex:none}
@@ -78,24 +78,28 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 #login-screen{background:radial-gradient(1200px 600px at 80% -10%,#10294f55,transparent 60%),repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 46px),var(--bg)}
 [data-theme="light"] #login-screen{background:radial-gradient(1200px 600px at 80% -10%,#bcd9ff66,transparent 60%),repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,#00000008 0 1px,transparent 1px 46px),var(--bg)}
 /* admin shell */
-.anav{display:none;position:fixed;right:0;top:0;bottom:0;width:200px;background:var(--panel);border-left:1px solid var(--border);flex-direction:column;padding:14px 10px;gap:4px;z-index:50;overflow-y:auto}
+.anav{display:none;position:fixed;left:0;top:0;bottom:0;width:170px;background:var(--panel);border-right:1px solid var(--border);flex-direction:column;padding:14px 10px;gap:4px;z-index:50;overflow-y:auto}
 .alogo{font-size:20px;font-weight:800;color:var(--accent);text-align:center;padding:6px 0 14px}
 .ni{display:block;width:100%;text-align:right;background:transparent;color:var(--text);border:0;padding:11px 12px;border-radius:10px;font-size:14px;cursor:pointer}
 .ni:hover{background:var(--card)}.ni.on{background:var(--sel);color:var(--accent);font-weight:700}
 .ni.tbtn{display:block;width:100%;padding:11px 12px;font-size:14px;margin:0;text-align:right}
 .nsp{flex:1}
 .adm .anav{display:flex}
-.adm .side{right:200px}.adm .main{margin-right:580px}.adm.wide .main{margin-right:200px}
+.adm .side{right:0}.adm .main{margin-right:380px;margin-left:170px}.adm.wide .main{margin-right:0;margin-left:170px}
 .adm.v-dash .side,.adm.v-dash .main{display:none}
-#dashview{display:none;position:fixed;top:0;bottom:0;left:0;right:200px;overflow:auto;padding:18px;background:var(--bg)}
-.adm.v-dash #dashview{display:block}
-.dvhead{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.dvt{font-size:22px;font-weight:800;flex:1;color:var(--text)}
-.dvhead .btn{width:auto;margin:0}
+#dashview{display:none;position:fixed;top:0;bottom:0;left:170px;right:0;overflow:auto;padding:0}#dashview.dboard{border-radius:0;padding:0;background:var(--dbg)}
+.dtop{direction:ltr;height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:relative}.pill{direction:ltr;position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#070d1f;border-radius:18px;padding:8px 20px;display:flex;gap:9px}.pill i{width:13px;height:13px;border-radius:50%}
+.duser{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dtext);font-weight:600}.duser b{width:34px;height:34px;border-radius:50%;background:#fbbf24;color:#10204a;display:flex;align-items:center;justify-content:center;font-size:15px}
+.dtop .btn{width:auto;margin:0;padding:6px 12px;font-size:12px}
+#dv-body,#cos-body{padding:4px 14px 14px}
+.adm.v-dash #dashview{display:flex;flex-direction:column}
+@media(min-width:801px){#dv-body{flex:1;min-height:0}#cos-body{flex:1;min-height:0;overflow:auto}#dv-body .bgrid{direction:ltr;height:100%;grid-template-columns:repeat(24,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}#dv-body .tile{direction:rtl;min-height:0;overflow:hidden;display:flex;flex-direction:column;border:0;box-shadow:none;border-radius:28px;padding:10px 14px}#dv-body .tile>:not(h4){flex:1;min-height:0}#dv-body .tile svg{width:100%;height:100%}#dv-body .tile .dwrap{height:100%;flex-wrap:nowrap}#dv-body .tile .dsv{width:auto;height:100%;max-width:55%;flex:none}#dv-body .tile .lg{flex:none}#dv-body .tile .small{flex:none}#dv-body .kpitile{align-items:center;justify-content:center}#dv-body .kpitile>*{flex:none!important}}
 @media(max-width:800px){
-  .anav{position:static;width:auto;flex-direction:row;flex-wrap:wrap;border-left:0;border-bottom:1px solid var(--border);order:0;padding:8px}.alogo,.nsp,.anav .credit{display:none}.ni{width:auto;padding:8px 10px;font-size:12px}.ni.tbtn{width:auto}
-  .adm .side{right:auto}.adm .main,.adm.wide .main{margin-right:0}
-  #dashview{position:static;order:1;padding:10px}
-  .bgrid{grid-template-columns:1fr}.bgrid .tile{grid-column:auto!important}
+  .anav{position:static;width:auto;flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--border);order:0;padding:8px}.alogo,.nsp,.anav .credit{display:none}.ni{width:auto;padding:8px 10px;font-size:12px}.ni.tbtn{width:auto}
+  .adm .side{right:auto}.adm .main,.adm.wide .main{margin-right:0;margin-left:0}
+  #dashview{position:static;order:1;padding:0}.pill{display:none}.dtop{height:auto;padding:8px 10px}
+  .bgrid{grid-template-columns:repeat(2,1fr);gap:10px}.bgrid .tile{grid-column:1/-1!important;min-height:0;border-radius:18px;padding:12px}.bgrid .kpitile{grid-column:auto!important;min-height:84px}.kv{font-size:30px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chip{white-space:nowrap}
   .dgrid{grid-template-columns:repeat(2,1fr)}
   #app.on{display:flex;flex-direction:column}
   .side{position:static;width:auto;height:auto;order:2;border-left:0}
@@ -118,7 +122,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <nav class="anav" id="anav">
 <div class="alogo">GeoJobs</div>
 <button class="ni on" data-v="dash" onclick="admView('dash')">📊 لوحة التحكم</button>
-<button class="ni" data-v="data" onclick="admView('data')">🎬 البيانات (الفيديوهات)</button>
+<button class="ni" data-v="data" onclick="admView('data')">🎬 البيانات</button>
+<button class="ni" data-v="cos" onclick="admView('cos')">🏢 قائمة الشركات</button>
 <button class="ni" onclick="openModal('company_admin')">🏢 حسابات الشركات</button>
 <button class="ni" onclick="openModal('employee')">👥 حسابات الموظفين</button>
 <button class="ni" onclick="openModal('reviewer')">👤 حساب المراجعين</button>
@@ -128,7 +133,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <button class="ni" onclick="logout()" style="color:#ef4444">⎋ تسجيل الخروج</button>
 <div class="credit" style="margin-top:6px">Designed By <span>Mohamed Gomaa</span></div>
 </nav>
-<section id="dashview"><div class="dvhead"><div class="dvt">📊 لوحة التحكم</div><div class="chip" id="dv-who"></div><button class="btn ghost sbtn" onclick="loadDashView()">↻ تحديث</button></div><div id="dv-body">...</div></section>
+<section id="dashview" class="dboard"><div class="dtop"><button class="btn ghost sbtn" onclick="loadDashView()">↻ تحديث</button><div class="pill"><i style="background:#ff4d4d"></i><i style="background:#fbbf24"></i><i style="background:#34c759"></i></div><div class="duser"><span id="dv-who"></span><b id="dv-av"></b></div></div><div id="dv-body">...</div><div id="cos-body" style="display:none"></div></section>
 <aside class="side"><div>
 <h3 id="panel-title"></h3>
 <div class="lbl">المستخدم</div><div class="box" id="who"></div>
@@ -149,15 +154,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <div id="file-sec" class="sec" style="display:none"><div class="lbl acc">التحكم في الملف المحدد</div>
 <div class="box" id="file-info">لم تختر ملفًا بعد</div>
 <div class="row"><a class="btn" id="dl" target="_blank" rel="noopener" style="display:none">⬇ تنزيل</a><button class="btn danger" id="del-btn" onclick="deleteFile()" style="display:none">🗑 حذف</button></div>
-<div class="lbl" style="margin-top:6px">مسار الأرشفة داخل Drive</div>
-<input id="arch-path" class="fc" placeholder="مثال: الأرشيف/2026" style="margin-bottom:8px">
-<button class="btn" onclick="savePath()" style="margin-bottom:8px">💾 حفظ المسار</button>
-<button class="btn ghost" onclick="archiveReq()">📁 أرشفة هذا الطلب في المسار</button>
-<div class="small">الأرشفة تنقل ملفات الطلب (فيديو وريكورد) إلى المسار داخل مجلد باسم رقم الطلب، وتحميها من الحذف التلقائي. المساحة لا تتحرر بالأرشفة.</div></div>
+</div>
 
 <div id="zip-sec" class="sec" style="display:none"><div class="lbl acc">تنزيل الطلب</div>
+<div class="box" id="dir-name" style="font-size:12px">لم تختر مجلدًا — سينزل الملف في مجلد التنزيلات المعتاد</div>
+<button class="btn ghost" onclick="pickDir()" style="margin-bottom:8px">📂 اختيار مجلد التنزيل من جهازك</button>
 <button class="btn" id="zip-btn" onclick="zipReq()">⬇ تنزيل الطلب (ZIP)</button>
-<div class="small" id="zip-msg">يُضغط الطلب بكل ملفاته باسم رقم الطلب ويُحفظ أيضًا في مسار الأدمن على Drive.</div></div>
+<div class="small" id="zip-msg">يُضغط الطلب بكل ملفاته في ملف باسم رقم الطلب. اختيار المجلد يعمل على كروم في الكمبيوتر فقط.</div></div>
 
 <div id="manage-sec" class="sec" style="display:none"><div class="lbl acc">الإدارة</div><div id="manage-btns"></div></div>
 
@@ -223,6 +226,7 @@ function logout() { sessionStorage.removeItem('gj'); location.reload(); }
 
 const TITLES = { admin: 'لوحة تحكم الأدمن', reviewer: 'بوابة مراجعة الفيديوهات', company_admin: 'إدارة الشركة', employee: 'رفع الإثباتات' };
 function start() {
+  restoreDir();
   const u = S.user, r = u.role;
   $('login-screen').style.display = 'none'; $('app').classList.add('on');
   $('panel-title').textContent = TITLES[r];
@@ -232,22 +236,23 @@ function start() {
   $('file-sec').style.display = r === 'admin' ? 'block' : 'none';
   $('storage-sec').style.display = r === 'admin' ? 'block' : 'none';
   $('zip-sec').style.display = (r === 'admin' || r === 'reviewer') ? 'block' : 'none';
-  if (r === 'reviewer') { $('search-lbl').textContent = 'ابحث برقم الطلب (يظهر الطلب المطابق فقط)'; $('search-input').placeholder = 'اكتب رقم الطلب كاملًا...'; }
+  if (r === 'reviewer') { $('search-lbl').textContent = 'ابحث برقم الطلب (كامل أو جزء منه)'; $('search-input').placeholder = 'اكتب رقم الطلب أو جزءًا منه...'; }
   const m = $('manage-btns'); m.innerHTML = '';
   const add = (t, f) => { const x = h('button', 'btn', t); x.onclick = f; m.appendChild(x); };
   if (r === 'company_admin') add('+ إدارة حسابات الموظفين', () => openModal('employee'));
   $('manage-sec').style.display = m.children.length ? 'block' : 'none';
-  if (r === 'admin') { $('app').classList.add('adm', 'v-dash'); $('dv-who').textContent = u.name; loadStorage(); loadDashView(); }
+  if (r === 'admin') { $('app').classList.add('adm', 'v-dash'); $('dv-who').textContent = u.name; $('dv-av').textContent = (u.name || 'A').trim().charAt(0).toUpperCase(); loadStorage(); loadDashView(); }
   search();
 }
 function admView(v) {
-  $('app').classList.toggle('v-dash', v === 'dash');
+  $('app').classList.toggle('v-dash', v === 'dash' || v === 'cos');
   document.querySelectorAll('.anav .ni[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  if (v === 'dash') loadDashView();
+  $('dv-body').style.display = v === 'dash' ? '' : 'none'; $('cos-body').style.display = v === 'cos' ? 'block' : 'none';
+  if (v === 'dash' || v === 'cos') loadDashView();
 }
 async function loadDashView() {
-  const b = $('dv-body'); b.classList.remove('dboard'); b.textContent = 'جارٍ التحميل...';
-  try { renderDash(await api('dashboard'), b); } catch (e) { b.textContent = 'خطأ: ' + e.message; }
+  const b = $('dv-body'), c = $('cos-body'); b.textContent = 'جارٍ التحميل...';
+  try { renderDash(await api('dashboard'), b, c); } catch (e) { b.textContent = 'خطأ: ' + e.message; }
 }
 function debounceSearch() { clearTimeout(timer); timer = setTimeout(search, 350); }
 
@@ -277,7 +282,7 @@ function pick(v, el) {
   if (v.fileId) { $('frame').src = 'https://drive.google.com/file/d/' + encodeURIComponent(v.fileId) + '/preview'; $('frame').style.display = 'block'; $('ph').style.display = 'none'; }
   else { $('frame').style.display = 'none'; $('ph').style.display = 'block'; $('ph').textContent = 'هذا الملف محذوف: ' + (v.note || ''); }
   if (S.user.role === 'admin') {
-    $('file-info').textContent = label + (v.archive ? ' (مؤرشف: ' + v.archive + ')' : '');
+    $('file-info').textContent = label + '';
     const dl = $('dl'); dl.style.display = v.fileId ? 'block' : 'none'; if (v.fileId) dl.href = 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(v.fileId);
     $('del-btn').style.display = v.fileId ? 'block' : 'none';
   }
@@ -294,28 +299,35 @@ async function deleteFile() {
     search(); loadStorage();
   } catch (e) { alert(e.message); }
 }
-async function savePath() {
-  const path = $('arch-path').value.trim();
-  if (!path) return alert('اكتب المسار أولًا');
-  try { await api('savePath', { path }); alert('تم حفظ المسار: ' + path); } catch (e) { alert(e.message); }
+let dirHandle = null;
+function idb(fn) { return new Promise(res => { try { const r = indexedDB.open('gj', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onsuccess = () => { try { fn(r.result.transaction('k', 'readwrite').objectStore('k'), res); } catch (e) { res(); } }; r.onerror = () => res(); } catch (e) { res(); } }); }
+async function restoreDir() { await idb((st, res) => { const g = st.get('dir'); g.onsuccess = () => { dirHandle = g.result || null; if (dirHandle && $('dir-name')) $('dir-name').textContent = '📂 المجلد: ' + dirHandle.name; res(); }; g.onerror = () => res(); }); }
+async function pickDir() {
+  if (!window.showDirectoryPicker) return alert('اختيار المجلد يعمل على كروم في الكمبيوتر فقط. على الموبايل الملف ينزل في التنزيلات.');
+  try { dirHandle = await showDirectoryPicker({ mode: 'readwrite' }); $('dir-name').textContent = '📂 المجلد: ' + dirHandle.name; await idb((st, res) => { st.put(dirHandle, 'dir').onsuccess = () => res(); }); } catch (e) {}
 }
 async function zipReq() {
   if (!selected) return alert('اختر ملفًا من الطلب أولًا');
-  const b = $('zip-btn'), m = $('zip-msg'); b.disabled = true; m.textContent = 'جارٍ ضغط الطلب... انتظر';
+  const btn = $('zip-btn'), m = $('zip-msg'); btn.disabled = true;
+  let useDir = false;
+  try { if (dirHandle) { useDir = (await dirHandle.queryPermission({ mode: 'readwrite' })) === 'granted' || (await dirHandle.requestPermission({ mode: 'readwrite' })) === 'granted'; } } catch (e) { useDir = false; }
+  m.textContent = 'جارٍ ضغط الطلب... انتظر';
   try {
     const d = await api('zipReq', { req: selected.req });
-    m.textContent = 'تم ضغط ' + d.count + ' ملف وحفظه في: ' + d.path;
-    const a = document.createElement('a'); a.href = d.url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+    if (useDir) {
+      const w = await (await dirHandle.getFileHandle(d.name, { create: true })).createWritable(), CH = 2097152;
+      for (let s = 0; s < d.size; s += CH) {
+        const r = await api('zipChunk', { fileId: d.fileId, start: s, end: s + CH, size: d.size });
+        const bin = atob(r.data), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        await w.write(u8); m.textContent = 'جارٍ الحفظ ' + Math.min(100, Math.round((s + CH) / d.size * 100)) + '%';
+      }
+      await w.close(); m.textContent = 'تم حفظ ' + d.name + ' (' + d.count + ' ملف) في المجلد: ' + dirHandle.name;
+    } else {
+      m.textContent = 'تم ضغط ' + d.count + ' ملف — بدأ التنزيل: ' + d.name;
+      const a = document.createElement('a'); a.href = d.url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+    }
   } catch (e) { m.textContent = e.message; }
-  b.disabled = false;
-}
-async function archiveReq() {
-  if (!selected || !selected.fileId) return alert('اختر ملفًا من الطلب أولًا');
-  const path = $('arch-path').value.trim();
-  if (!path) return alert('اكتب مسار الأرشفة أولًا');
-  if (!confirm('نقل ملفات طلب ' + selected.req + ' إلى المسار: ' + path + '/' + selected.req + ' ؟')) return;
-  try { const d = await api('archive', { id: selected.id, path }); alert('تم نقل ' + d.moved + ' ملف إلى: ' + d.path); selected = null; search(); }
-  catch (e) { alert(e.message); }
+  btn.disabled = false;
 }
 async function loadStorage() {
   try {
@@ -323,7 +335,6 @@ async function loadStorage() {
     $('storage-text').textContent = 'المستخدم ' + gb(d.used) + ' من ' + gb(d.limit) + ' جيجا';
     $('storage-bar').style.width = (d.limit ? Math.min(100, d.used / d.limit * 100) : 0) + '%';
     $('storage-detail').textContent = 'المتبقي: ' + gb(d.limit - d.used) + ' جيجا — ملفات النظام: ' + d.videosCount + ' (' + mb(d.videosBytes) + ' ميجا)';
-    if (d.archivePath && !$('arch-path').value) $('arch-path').value = d.archivePath;
   } catch (e) { $('storage-text').textContent = 'تعذر قراءة المساحة'; }
 }
 
@@ -420,30 +431,29 @@ function hbars(rows) {
 function kpiTile(title, val, span) { const t = h('div', 'tile kpitile s' + span); t.append(h('h4', '', title), h('div', 'kv', val)); return t; }
 function tile(title, span, ...kids) { const t = h('div', 'tile s' + span); if (title) t.append(h('h4', '', title)); t.append(...kids); return t; }
 
-function renderDash(d, root) {
-  root.innerHTML = ''; root.classList.add('dboard');
+function renderDash(d, root, root2) {
+  root.innerHTML = ''; if (root2) root2.innerHTML = '';
   const GiB = 1073741824, gb = n => (n / GiB).toFixed(2), mb = n => (n / 1048576).toFixed(1);
   const pct = d.limit ? d.used / d.limit * 100 : 0, hot = d.limit && d.used >= d.trigger * GiB, files = d.videos + d.records;
   const chips = h('div', 'chips');
   [['موظفين', d.employees], ['مراجعين', d.reviewers], ['مؤرشف', d.archived], ['محذوف', d.removed], ['حجم الملفات', mb(d.bytes) + ' م'], ['المتبقي', gb(d.limit - d.used) + ' جيجا']].forEach(c => { const x = h('span', 'chip', c[0]); x.append(h('b', '', c[1])); chips.append(x); });
-  root.append(chips);
+  if (root2) root2.append(chips);
   const labels = d.daily.map(x => x.d.slice(5)), daily = d.daily.map(x => x.n), sumD = daily.reduce((s, x) => s + x, 0);
   let run = Math.max(0, files + d.removed - sumD); const cum = daily.map(v => (run += v));
   const ma = daily.map((_, i) => { const a = daily.slice(Math.max(0, i - 2), i + 1); return +(a.reduce((s, x) => s + x, 0) / a.length).toFixed(2); });
   const grid = h('div', 'bgrid'); root.append(grid);
-  grid.append(tile('إجمالي الملفات المرفوعة (تراكمي آخر 14 يوم)', 8, lineChart([{ vals: cum, color: '#7cb7ff' }], labels)), kpiTile('إجمالي الملفات', files, 2), kpiTile('الشركات', d.companiesCount, 2));
   const comps = d.companies.map(c => ({ label: c.company, value: c.videos + c.records })).sort((x, y) => y.value - x.value);
   const top = comps.slice(0, 5).map((c, i) => ({ ...c, color: PAL[i] })), rest = comps.slice(5).reduce((s, c) => s + c.value, 0);
   if (rest) top.push({ label: 'أخرى', value: rest, color: '#64748b' });
-  const g1 = gauge(pct, hot); g1.append(h('div', 'small', gb(d.used) + ' / ' + gb(d.limit) + ' جيجا — الحذف التلقائي عند ' + d.trigger + ' جيجا'));
+  const g1 = gauge(pct, hot); g1.append(h('div', 'small', gb(d.used) + ' / ' + gb(d.limit) + ' جيجا'));
+  const hb = hbars(d.companies.slice().sort((x, y) => (y.videos + y.records) - (x.videos + x.records)).slice(0, 4).map(c => ({ label: c.company, bars: [c.videos, c.records, c.removed] })));
   grid.append(
-    tile('ملفات كل شركة', 3, donut(top)),
-    tile('نوع الملفات', 3, pie([{ label: 'فيديو', value: d.videos, color: '#fbbf24' }, { label: 'ريكورد', value: d.records, color: '#38bdf8' }, { label: 'محذوف', value: d.removed, color: '#ef4444' }])),
-    tile('نسبة المساحة المستخدمة', 3, g1),
-    tile('أكثر الشركات رفعًا', 3, peopleBars(comps.slice(0, 4))));
-  const hb = hbars(d.companies.slice().sort((x, y) => (y.videos + y.records) - (x.videos + x.records)).slice(0, 6).map(c => ({ label: c.company, bars: [c.videos, c.records, c.removed] })));
-  const hl = legend([{ label: 'فيديو', value: '', color: '#f08a3c' }, { label: 'ريكورد', value: '', color: '#38bdf8' }, { label: 'محذوف', value: '', color: '#ef4444' }]); hl.style.cssText = 'display:flex;gap:12px;justify-content:center'; hl.querySelectorAll('span').forEach(s => s.textContent = s.textContent.replace(' ()', ''));
-  grid.append(tile('تفصيل الشركات', 5, hb, hl), tile('الرفع اليومي (الأزرق) والمتوسط المتحرك 3 أيام (البرتقالي)', 7, lineChart([{ vals: daily, color: '#4f8cff' }, { vals: ma, color: '#f08a3c' }], labels)));
+    tile('', 18, lineChart([{ vals: cum, color: '#7cb7ff' }], labels)), kpiTile('إجمالي الملفات', files, 3), kpiTile('الشركات', d.companiesCount, 3),
+    tile('ملفات كل شركة', 6, donut(top)),
+    tile('نوع الملفات', 6, pie([{ label: 'فيديو', value: d.videos, color: '#fbbf24' }, { label: 'ريكورد', value: d.records, color: '#38bdf8' }, { label: 'محذوف', value: d.removed, color: '#ef4444' }])),
+    tile('نسبة المساحة المستخدمة', 6, g1),
+    tile('أكثر الشركات رفعًا', 6, peopleBars(comps.slice(0, 4))),
+    tile('', 8, hb), tile('', 16, lineChart([{ vals: daily, color: '#4f8cff' }, { vals: ma, color: '#f08a3c' }], labels)));
   /* جدول الشركات + آخر عمليات الرفع */
   const tb = h('table'), hd = h('tr'); ['الشركة', 'فيديوهات', 'ريكوردات', 'الحجم (م)', 'الحصة', 'الموظفين', 'آخر رفع'].forEach(x => hd.append(h('th', '', x))); tb.append(hd);
   d.companies.forEach(c => { const tr = h('tr'); [c.company, c.videos, c.records, mb(c.bytes)].forEach(x => tr.append(h('td', '', x))); const td = h('td'), b2 = h('div', 'bar2'), bi = h('div'); bi.style.width = (d.bytes ? c.bytes / d.bytes * 100 : 0) + '%'; b2.append(bi); td.append(b2); tr.append(td, h('td', '', c.employees + ' / ' + d.userLimit), h('td', '', c.last || '—')); tb.append(tr); });
@@ -451,7 +461,8 @@ function renderDash(d, root) {
   const wrap = h('div'); wrap.style.overflowX = 'auto'; wrap.append(tb);
   const rc = h('div'); d.recent.forEach(v => { const r = h('div', 'rec'); r.append(h('span', '', (KIND[v.kind] || '🎬') + ' طلب ' + v.req + ' — ' + v.company + ' — ' + v.employee + (v.removed ? ' (محذوف)' : '')), h('span', 'm', v.at + ' — ' + mb(v.size) + ' م')); rc.append(r); });
   if (!d.recent.length) rc.append(h('div', 'small', 'لا توجد عمليات رفع بعد'));
-  grid.append(tile('كل شركة أرسلت كام', 7, wrap), tile('آخر عمليات الرفع', 5, rc));
+  const g2 = h('div', 'bgrid'); if (root2) root2.append(g2);
+  g2.append(tile('كل شركة أرسلت كام', 7, wrap), tile('آخر عمليات الرفع', 5, rc));
 }
 
 /* ---------- اختبار السرعة (للأدمن) ---------- */
