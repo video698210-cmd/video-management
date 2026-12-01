@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إدارة ومراجعة الفيديوهات</title>
-<!-- build 2026-11-29-v3 -->
 <script>
 (function () { var t = null; try { t = localStorage.getItem('gj_theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') t = 'dark'; document.documentElement.setAttribute('data-theme', t); })();
 </script>
@@ -116,7 +115,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <div class="fg"><label>كلمة المرور</label><input id="password" type="password" class="fc" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div>
 <button class="btn" id="login-btn" onclick="login()">دخول النظام</button>
 <button class="btn ghost tbtn" onclick="toggleTheme()">☀️ Light</button>
-<div class="credit">Designed By <span>Mohamed Gomaa</span> · نسخة 29-11-v3</div>
+<div class="credit">Designed By <span>Mohamed Gomaa</span></div>
 </div></div>
 
 <div id="app">
@@ -128,6 +127,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <button class="ni" onclick="openModal('company_admin')">🏢 حسابات الشركات</button>
 <button class="ni" onclick="openModal('employee')">👥 حسابات الموظفين</button>
 <button class="ni" onclick="openModal('reviewer')">👤 حساب المراجعين</button>
+<button class="ni" onclick="openDrives()">🗄 مخازن التخزين</button>
 <button class="ni" onclick="speedTest()">⏱ اختبار السرعة</button>
 <div class="nsp"></div>
 <button class="ni tbtn" onclick="toggleTheme()">☀️ Light</button>
@@ -171,11 +171,19 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <div><div class="row"><button class="btn danger" onclick="logout()">تسجيل الخروج</button><button class="btn ghost tbtn" onclick="toggleTheme()" style="flex:none">☀️ Light</button></div><div class="credit">Designed By <span>Mohamed Gomaa</span></div></div>
 </aside>
 <main class="main">
-<div class="topbar"><div class="t" id="now-title">اختر ملفًا من القائمة</div><div class="a"><button class="btn ghost tbtn" onclick="toggleTheme()">☀️ Light</button><button class="btn ghost sbtn" id="wide-btn" onclick="toggleWide()">⛶ تكبير</button></div></div>
+<div class="topbar"><div class="t" id="now-title">اختر ملفًا من القائمة</div><div class="a"><a class="btn sbtn" id="dl-top" target="_blank" rel="noopener" style="display:none">⬇ تنزيل الفيديو</a><button class="btn ghost tbtn" onclick="toggleTheme()">☀️ Light</button><button class="btn ghost sbtn" id="wide-btn" onclick="toggleWide()">⛶ تكبير</button></div></div>
 <div class="player"><div class="ph" id="ph">اختر فيديو من القائمة لبدء المشاهدة</div><iframe id="frame" allow="autoplay;fullscreen" allowfullscreen style="display:none"></iframe></div>
 </main>
 </div>
 
+<div class="modal" id="dmodal"><div class="mc">
+<h3>مخازن التخزين</h3>
+<div id="d-list" style="margin:8px 0"></div>
+<div class="fg"><label>رابط درايف إضافي (Apps Script ينتهي بـ /exec)</label><input id="d-url" class="fc" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr"></div>
+<button class="btn" onclick="addDrive()">+ إضافة درايف</button>
+<div class="small" id="d-msg"></div>
+<button class="btn danger" onclick="$('dmodal').style.display='none'">إغلاق</button>
+</div></div>
 <div class="modal" id="modal"><div class="mc">
 <h3 id="m-title"></h3>
 <div id="m-form">
@@ -255,25 +263,32 @@ async function loadDashView() {
   const b = $('dv-body'), c = $('cos-body'); b.textContent = 'جارٍ التحميل...';
   try { renderDash(await api('dashboard'), b, c); } catch (e) { b.textContent = 'خطأ: ' + e.message; }
 }
-function debounceSearch() { clearTimeout(timer); timer = setTimeout(search, 350); }
+function debounceSearch() { clearTimeout(timer); if (!$('search-input').value.trim()) return search(); timer = setTimeout(search, 250); }
 
 /* ---------- البحث والعرض ---------- */
 const KIND = { video: '🎬', record: '🎙' };
+let seq = 0;
+function clearView() {
+  selected = null; $('frame').src = 'about:blank'; $('frame').style.display = 'none'; $('ph').style.display = 'block'; $('ph').textContent = 'اختر ملفًا من القائمة';
+  $('now-title').textContent = 'اختر ملفًا من القائمة'; $('file-info').textContent = 'لم تختر ملفًا بعد';
+  ['dl', 'del-btn', 'dl-top'].forEach(i => { const e = $(i); if (e) e.style.display = 'none'; });
+}
 async function search() {
-  const box = $('results'), q = $('search-input').value.trim();
-  if (S.user.role === 'reviewer' && !q) { box.textContent = 'اكتب رقم الطلب للبحث.'; return; }
+  const box = $('results'), q = $('search-input').value.trim(), my = ++seq;
+  if (!q) { clearView(); box.textContent = 'اكتب رقم الطلب (كامل أو جزء منه) ليظهر الفيديو أو الريكورد'; return; }
   box.textContent = 'جارٍ البحث...';
   try {
     const d = await api('search', { q });
+    if (my !== seq) return;
     box.innerHTML = '';
     if (!d.videos.length) { box.textContent = 'لا توجد ملفات'; return; }
     d.videos.forEach(v => {
       const el = h('div', 'item' + (selected && selected.id === v.id ? ' active' : ''));
       el.append(h('div', '', (KIND[v.kind] || '🎬') + ' طلب ' + v.req + ' — ' + v.company));
-      el.append(h('div', 'small', (v.status === 'deleted' ? (v.note || 'محذوف') + ' — ' : '') + v.employee + ' — ' + v.uploadedAt + (v.archive ? ' — 📁 مؤرشف' : '')));
+      el.append(h('div', 'small', (v.status === 'deleted' ? (v.note || 'محذوف') + ' — ' : '') + v.employee + ' — ' + v.uploadedAt));
       el.onclick = () => pick(v, el); box.appendChild(el);
     });
-  } catch (e) { box.textContent = 'خطأ: ' + e.message; }
+  } catch (e) { if (my === seq) box.textContent = 'خطأ: ' + e.message; }
 }
 function pick(v, el) {
   selected = v;
@@ -282,9 +297,11 @@ function pick(v, el) {
   $('now-title').textContent = label;
   if (v.fileId) { $('frame').src = 'https://drive.google.com/file/d/' + encodeURIComponent(v.fileId) + '/preview'; $('frame').style.display = 'block'; $('ph').style.display = 'none'; }
   else { $('frame').style.display = 'none'; $('ph').style.display = 'block'; $('ph').textContent = 'هذا الملف محذوف: ' + (v.note || ''); }
+  const dlUrl = v.fileId ? 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v.fileId) + '&export=download&confirm=t' : '';
+  const top = $('dl-top'); if (S.user.role === 'admin' || S.user.role === 'reviewer') { top.style.display = v.fileId ? 'inline-block' : 'none'; top.href = dlUrl; }
   if (S.user.role === 'admin') {
     $('file-info').textContent = label + '';
-    const dl = $('dl'); dl.style.display = v.fileId ? 'block' : 'none'; if (v.fileId) dl.href = 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(v.fileId);
+    const dl = $('dl'); dl.style.display = v.fileId ? 'block' : 'none'; if (v.fileId) dl.href = dlUrl;
     $('del-btn').style.display = v.fileId ? 'block' : 'none';
   }
 }
@@ -296,7 +313,7 @@ async function deleteFile() {
   try {
     await api('deleteVideo', { id: selected.id });
     selected = null; $('frame').src = 'about:blank'; $('frame').style.display = 'none'; $('ph').style.display = 'block'; $('ph').textContent = 'تم حذف الملف';
-    $('file-info').textContent = 'لم تختر ملفًا بعد'; $('dl').style.display = 'none'; $('del-btn').style.display = 'none'; $('now-title').textContent = 'اختر ملفًا من القائمة';
+    $('file-info').textContent = 'لم تختر ملفًا بعد'; $('dl-top').style.display = 'none'; $('dl').style.display = 'none'; $('del-btn').style.display = 'none'; $('now-title').textContent = 'اختر ملفًا من القائمة';
     search(); loadStorage();
   } catch (e) { alert(e.message); }
 }
@@ -315,28 +332,52 @@ async function zipReq() {
   m.textContent = 'جارٍ ضغط الطلب... انتظر';
   try {
     const d = await api('zipReq', { req: selected.req });
-    if (useDir) {
-      const w = await (await dirHandle.getFileHandle(d.name, { create: true })).createWritable(), CH = 2097152;
-      for (let s = 0; s < d.size; s += CH) {
-        const r = await api('zipChunk', { fileId: d.fileId, start: s, end: s + CH, size: d.size });
-        const bin = atob(r.data), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-        await w.write(u8); m.textContent = 'جارٍ الحفظ ' + Math.min(100, Math.round((s + CH) / d.size * 100)) + '%';
+    for (const z of d.zips) {
+      if (useDir) {
+        const w = await (await dirHandle.getFileHandle(z.name, { create: true })).createWritable(), CH = 2097152;
+        for (let s = 0; s < z.size; s += CH) {
+          const r = await api('zipChunk', { node: z.node, fileId: z.fileId, start: s, end: s + CH, size: z.size });
+          const bin = atob(r.data), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          await w.write(u8); m.textContent = 'جارٍ الحفظ ' + Math.min(100, Math.round((s + CH) / z.size * 100)) + '%';
+        }
+        await w.close(); m.textContent = 'تم حفظ ' + z.name + ' (' + d.count + ' ملف) في المجلد: ' + dirHandle.name;
+      } else {
+        m.textContent = 'تم ضغط ' + d.count + ' ملف — بدأ التنزيل: ' + z.name;
+        const a = document.createElement('a'); a.href = z.url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+        await new Promise(r => setTimeout(r, 700));
       }
-      await w.close(); m.textContent = 'تم حفظ ' + d.name + ' (' + d.count + ' ملف) في المجلد: ' + dirHandle.name;
-    } else {
-      m.textContent = 'تم ضغط ' + d.count + ' ملف — بدأ التنزيل: ' + d.name;
-      const a = document.createElement('a'); a.href = d.url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
     }
   } catch (e) { m.textContent = e.message; }
   btn.disabled = false;
 }
+const gbf = n => (n / 1073741824).toFixed(1);
 async function loadStorage() {
   try {
-    const d = await api('storage'), gb = n => (n / 1073741824).toFixed(2), mb = n => (n / 1048576).toFixed(1);
-    $('storage-text').textContent = 'المستخدم ' + gb(d.used) + ' من ' + gb(d.limit) + ' جيجا';
+    const d = await api('storage'), mb = n => (n / 1048576).toFixed(1);
+    $('storage-text').textContent = 'المستخدم ' + gbf(d.used) + ' من ' + gbf(d.limit) + ' جيجا (' + d.drives.length + ' درايف)';
     $('storage-bar').style.width = (d.limit ? Math.min(100, d.used / d.limit * 100) : 0) + '%';
-    $('storage-detail').textContent = 'المتبقي: ' + gb(d.limit - d.used) + ' جيجا — ملفات النظام: ' + d.videosCount + ' (' + mb(d.videosBytes) + ' ميجا)';
+    $('storage-detail').textContent = d.drives.map(x => 'درايف ' + x.n + ': ' + gbf(x.used) + '/' + gbf(x.limit) + (x.down ? ' (لا يستجيب)' : '')).join(' — ') + ' — ملفات النظام: ' + d.videosCount + ' (' + mb(d.videosBytes) + ' ميجا)';
   } catch (e) { $('storage-text').textContent = 'تعذر قراءة المساحة'; }
+}
+async function openDrives() {
+  $('dmodal').style.display = 'flex'; $('d-msg').textContent = '';
+  const box = $('d-list'); box.textContent = 'جارٍ التحميل...';
+  try {
+    const d = await api('storage'); box.innerHTML = '';
+    d.drives.forEach(x => {
+      const row = h('div', 'box'), pct = x.limit ? Math.min(100, x.used / x.limit * 100) : 0;
+      row.append(h('div', '', 'درايف ' + x.n + (x.n === 1 ? ' (الرئيسي)' : '') + ' — ' + gbf(x.used) + ' / ' + gbf(x.limit) + ' جيجا' + (x.down ? ' — لا يستجيب' : '')));
+      const bar = h('div', 'bar'), fill = h('div'); fill.style.width = pct + '%'; bar.append(fill); row.append(bar);
+      if (x.n > 1) { const rm = h('button', 'btn danger sbtn', 'إزالة'); rm.onclick = async () => { if (!confirm('إزالة الدرايف ' + x.n + '؟')) return; try { await api('nodeRemove', { n: x.n - 1 }); openDrives(); loadStorage(); } catch (e) { $('d-msg').textContent = e.message; } }; row.append(rm); }
+      box.append(row);
+    });
+    $('d-msg').textContent = d.drives.length > 1 ? 'القاعدة: الرفع يبدأ من الدرايف 1 وعند امتلائه يكمل على التالي. عندما يتبقى في آخر درايف أقل من 5 جيجا يُحذف الأقدم تلقائيًا.' : 'القاعدة: عندما يتبقى أقل من 2 جيجا يُحذف الأقدم تلقائيًا حتى يتوفر 5 جيجا. المساحة تُحسب من حجم حسابك على جوجل.';
+  } catch (e) { box.textContent = 'خطأ: ' + e.message; }
+}
+async function addDrive() {
+  const url = $('d-url').value.trim(), m = $('d-msg'); if (!url) return;
+  m.textContent = 'جارٍ الربط...';
+  try { await api('nodeAdd', { url }); $('d-url').value = ''; openDrives(); loadStorage(); } catch (e) { m.textContent = e.message; }
 }
 
 /* ---------- لوحة المتابعة ---------- */
@@ -505,16 +546,61 @@ async function sendChunk(uploadId, f, start, tries = 4) {
     catch (e) { if (i >= tries || /انتهت جلسة|غير مصرح/.test(e.message)) throw e; await new Promise(r => setTimeout(r, 1500 * i)); }
   }
 }
-async function uploadOne(f, req, kind, label, st) {
-  st.textContent = 'تجهيز ' + label + '...';
-  const { uploadId } = await api('initUpload', { req, kind, size: f.size, fileName: f.name, mimeType: f.type || '' });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function xhrPut(url, blob, start, total, onprog) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open('PUT', url); x.timeout = 180000;
+    x.setRequestHeader('Content-Range', 'bytes ' + start + '-' + (start + blob.size - 1) + '/' + total);
+    x.upload.onprogress = e => onprog && onprog(start + e.loaded);
+    x.onload = () => res({ status: x.status, text: x.responseText });
+    x.onerror = () => rej(new Error('NET')); x.ontimeout = () => rej(new Error('NET'));
+    x.send(blob);
+  });
+}
+function directOk() { try { return sessionStorage.getItem('gj_nodirect') !== '1'; } catch (e) { return true; } }
+async function uploadDirect(f, url, label, st) {
+  const BIG = 8 * 1048576, PROBE = 262144, t0 = Date.now();
+  let start = 0, fileId = null;
+  const show = n => { const sec = (Date.now() - t0) / 1000 || 1; st.textContent = 'جارٍ رفع ' + label + '... ' + Math.round(n / f.size * 100) + '% (' + (n / 1048576 / sec).toFixed(1) + ' ميجا/ث)'; };
+  while (start < f.size) {
+    const end = Math.min(start + (start === 0 && f.size > PROBE ? PROBE : BIG), f.size), blob = f.slice(start, end);
+    let ok = false;
+    for (let t = 1; t <= 4 && !ok; t++) {
+      try {
+        const r = await xhrPut(url, blob, start, f.size, show);
+        if (r.status === 308) ok = true;
+        else if (r.status === 200 || r.status === 201) { fileId = JSON.parse(r.text).id; ok = true; }
+        else throw new Error('HTTP ' + r.status);
+      } catch (e) {
+        if (start === 0 && t === 1 && e.message === 'NET') throw new Error('DIRECT_FAIL');
+        if (t >= 4) throw e; await sleep(1500 * t);
+      }
+    }
+    start = end; show(start);
+  }
+  if (!fileId) throw new Error('Drive لم يؤكد اكتمال رفع ' + label);
+  return fileId;
+}
+async function uploadProxy(f, uploadId, label, st) {
   let fileId = null;
   for (let start = 0; start < f.size; start += CHUNK) {
     st.textContent = 'جارٍ رفع ' + label + '... ' + Math.round(start / f.size * 100) + '%';
     const r = await sendChunk(uploadId, f, start); if (r.done) fileId = r.fileId;
   }
   if (!fileId) throw new Error('Drive لم يؤكد اكتمال رفع ' + label);
-  await api('finishUpload', { fileId, req, kind });
+  return fileId;
+}
+async function uploadOne(f, req, kind, label, st) {
+  st.textContent = 'تجهيز ' + label + '...';
+  const init = () => api('initUpload', { req, kind, size: f.size, fileName: f.name, mimeType: f.type || '', origin: location.origin });
+  let s = await init(), fileId = null;
+  if (directOk()) {
+    try { fileId = await uploadDirect(f, s.url, label, st); }
+    catch (e) { if (e.message !== 'DIRECT_FAIL') throw e; try { sessionStorage.setItem('gj_nodirect', '1'); } catch (x) {} s = await init(); }
+  }
+  if (!fileId) fileId = await uploadProxy(f, s.uploadId, label, st);
+  st.textContent = 'تسجيل ' + label + '...';
+  await api('finishUpload', { uploadId: s.uploadId, fileId, req, kind });
 }
 async function uploadAll() {
   const v = $('file-video').files[0], r = $('file-record').files[0], req = $('req-number').value.trim(), st = $('upload-status'), btn = $('upload-btn');
