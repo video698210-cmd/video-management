@@ -275,7 +275,7 @@ function clearView() {
 }
 async function search() {
   const box = $('results'), q = $('search-input').value.trim(), my = ++seq;
-  if (!q) { clearView(); box.textContent = 'اكتب رقم الطلب (كامل أو جزء منه) ليظهر الفيديو أو الريكورد'; return; }
+  if (!q) { clearView(); box.textContent = 'اكتب رقم الطلب (كامل ) ليظهر الفيديو أو الريكورد'; return; }
   box.textContent = 'جارٍ البحث...';
   try {
     const d = await api('search', { q });
