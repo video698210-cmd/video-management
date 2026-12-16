@@ -150,7 +150,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px
 <div class="lbl">🎙 ريكورد (اختياري)</div>
 <input type="file" id="file-record" accept="audio/*,.amr,.m4a,.mp3,.wav,.aac,.ogg,.opus,.3gp,.wma,.flac" class="fc" style="margin-bottom:10px">
 <button class="btn" id="upload-btn" onclick="uploadAll()">رفع</button>
-<div class="small" id="upload-status">ارفع فيديو أو ريكورد أو الاتنين لنفس الطلب. الحد الأقصى 500 ميجا للملف.</div></div>
+<div class="small" id="upload-status">ارفع فيديو أو ريكورد أو الاتنين لنفس الطلب. </div></div>
 
 <div id="file-sec" class="sec" style="display:none"><div class="lbl acc">التحكم في الملف المحدد</div>
 <div class="box" id="file-info">لم تختر ملفًا بعد</div>
@@ -245,7 +245,7 @@ function start() {
   $('file-sec').style.display = r === 'admin' ? 'block' : 'none';
   $('storage-sec').style.display = r === 'admin' ? 'block' : 'none';
   $('zip-sec').style.display = (r === 'admin' || r === 'reviewer') ? 'block' : 'none';
-  if (r === 'reviewer') { $('search-lbl').textContent = 'ابحث برقم الطلب (كامل أو جزء منه)'; $('search-input').placeholder = 'اكتب رقم الطلب أو جزءًا منه...'; }
+  if (r === 'reviewer') { $('search-lbl').textContent = 'ابحث برقم الطلب (كامل )'; $('search-input').placeholder = 'اكتب رقم الطلب كامل...'; }
   const m = $('manage-btns'); m.innerHTML = '';
   const add = (t, f) => { const x = h('button', 'btn', t); x.onclick = f; m.appendChild(x); };
   if (r === 'company_admin') add('+ إدارة حسابات الموظفين', () => openModal('employee'));
